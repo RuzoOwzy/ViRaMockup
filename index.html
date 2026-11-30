@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViRaMockup</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fafafa; --fg:#1d1d1f; --muted:#6e6e73; --card:#fff; --line:#e3e3e8; --accent:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111214; --fg:#ececf0; --muted:#9a9aa3; --card:#1b1c1f; --line:#2c2d31; --accent:#60a5fa; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  a.card { display:block; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; color:var(--fg); text-decoration:none; }
+  a.card:hover { border-color: var(--accent); }
+  code { background: var(--card); border:1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main id="app"><p>Loading…</p></main>
+
+<script>
+/*
+ * ViRaMockup loader
+ * -----------------
+ * Resolves a mockup name from the URL, fetches mockups/<name>.html and replaces
+ * this whole document with it (document.open/write/close, so the mockup's
+ * <style>, <link>, inline and external <script> all run as if loaded directly).
+ *
+ * Supported URLs (all equivalent):
+ *   /ViRaMockup/my-mockup          (pretty path; GitHub Pages serves 404.html,
+ *                                   which bounces here as ?p=my-mockup)
+ *   /ViRaMockup/?m=my-mockup
+ *   /ViRaMockup/?mockup=my-mockup
+ *   /ViRaMockup/#my-mockup
+ */
+(function () {
+  var REPO = 'RuzoOwzy/ViRaMockup';
+  var MOCKUP_DIR = 'mockups/';
+  var NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;   // no slashes, no "..", no protocol
+
+  // Site root: on a github.io project site it is "/<repo>/", elsewhere "/".
+  var segs = location.pathname.split('/').filter(Boolean);
+  var onProjectPages = /\.github\.io$/i.test(location.hostname) && segs.length > 0;
+  var ROOT = onProjectPages ? '/' + segs[0] + '/' : '/';
+  var app = document.getElementById('app');
+
+  function resolveName() {
+    var q = new URLSearchParams(location.search);
+    var n = q.get('p') || q.get('m') || q.get('mockup');
+    if (!n && location.hash.length > 1) n = decodeURIComponent(location.hash.slice(1));
+    if (!n) {
+      var rest = location.pathname.slice(ROOT.length).replace(/\/+$/, '');
+      if (rest && rest !== 'index.html') n = rest;
+    }
+    if (!n) return null;
+    return n.replace(/\.html?$/i, '');
+  }
+
+  function prettyUrl(name) {
+    // Keep any extra query params (other than our own) and the hash.
+    var q = new URLSearchParams(location.search);
+    ['p', 'm', 'mockup'].forEach(function (k) { q.delete(k); });
+    var qs = q.toString();
+    var hash = location.hash.slice(1) === name ? '' : location.hash;
+    return ROOT + encodeURIComponent(name) + (qs ? '?' + qs : '') + hash;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render(name) {
+    var base = new URL(ROOT + MOCKUP_DIR, location.origin).href;
+    fetch(base + encodeURIComponent(name) + '.html', { cache: 'no-cache' })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status === 404 ? 'not-found' : 'HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function (html) {
+        // Show the pretty URL before swapping so the mockup sees its final location.
+        history.replaceState(null, '', prettyUrl(name));
+        // Make the mockup's relative URLs (css/js/img) resolve inside mockups/,
+        // unless the mockup declares its own <base>.
+        if (!/<base\s/i.test(html)) {
+          var tag = '<base href="' + base + '">';
+          html = /<head[^>]*>/i.test(html)
+            ? html.replace(/<head[^>]*>/i, function (m) { return m + tag; })
+            : tag + html;
+        }
+        document.open();
+        document.write(html);
+        document.close();
+      })
+      .catch(function (err) {
+        if (err.message === 'not-found') {
+          showIndex('Mockup <code>' + escapeHtml(name) + '</code> was not found.');
+        } else {
+          showIndex('Could not load <code>' + escapeHtml(name) + '</code>: ' + escapeHtml(err.message));
+        }
+      });
+  }
+
+  // Mockup list: mockups/index.json if present (["a","b"] or [{"name","title"}]),
+  // otherwise the GitHub API listing of the mockups folder.
+  function listMockups() {
+    return fetch(ROOT + MOCKUP_DIR + 'index.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () {
+        return fetch('https://api.github.com/repos/' + REPO + '/contents/mockups')
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (files) {
+            return files
+              .filter(function (f) { return f.type === 'file' && /\.html$/i.test(f.name); })
+              .map(function (f) { return f.name.replace(/\.html$/i, ''); });
+          });
+      })
+      .then(function (list) {
+        return list.map(function (x) { return typeof x === 'string' ? { name: x, title: x } : x; });
+      });
+  }
+
+  function showIndex(message) {
+    document.title = 'ViRaMockup';
+    app.innerHTML =
+      '<h1>ViRaMockup</h1>' +
+      '<p>' + (message || 'Pick a mockup, or open <code>' + escapeHtml(ROOT) + '&lt;name&gt;</code>.') + '</p>' +
+      '<ul id="list"><li><p>Loading list…</p></li></ul>';
+    listMockups().then(function (items) {
+      document.getElementById('list').innerHTML = items.length
+        ? items.map(function (it) {
+            return '<li><a class="card" href="' + ROOT + encodeURIComponent(it.name) + '">' +
+              escapeHtml(it.title || it.name) + '</a></li>';
+          }).join('')
+        : '<li><p>No mockups yet. Add HTML files to <code>mockups/</code>.</p></li>';
+    }).catch(function () {
+      document.getElementById('list').innerHTML = '<li><p>Could not load the mockup list.</p></li>';
+    });
+  }
+
+  var name = resolveName();
+  if (!name) {
+    if (location.search) history.replaceState(null, '', ROOT);
+    showIndex();
+  } else if (!NAME_RE.test(name)) {
+    history.replaceState(null, '', ROOT);
+    showIndex('Invalid mockup name.');
+  } else {
+    render(name);
+  }
+})();
+</script>
+</body>
+</html>

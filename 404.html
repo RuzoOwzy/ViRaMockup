@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ViRaMockup</title>
+<script>
+  // GitHub Pages serves this file for any unknown path, e.g. /ViRaMockup/my-mockup.
+  // Bounce to the loader as /ViRaMockup/?p=my-mockup; the loader restores the pretty URL.
+  (function () {
+    var segs = location.pathname.split('/').filter(Boolean);
+    var onProjectPages = /\.github\.io$/i.test(location.hostname) && segs.length > 0;
+    var root = onProjectPages ? '/' + segs.shift() + '/' : '/';
+    var name = segs.join('/');
+    var q = location.search ? '&' + location.search.slice(1) : '';
+    location.replace(root + (name ? '?p=' + encodeURIComponent(name) + q : '') + location.hash);
+  })();
+</script>
+</head>
+<body></body>
+</html>

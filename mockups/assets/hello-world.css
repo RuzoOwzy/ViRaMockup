@@ -1,0 +1,4 @@
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f5f3ff; color: #1e1b4b; }
+main { max-width: 640px; margin: 0 auto; padding: 48px 16px; }
+.external-style-ok { color: #7c3aed; font-weight: 600; }
+button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #7c3aed; background: #fff; cursor: pointer; }
