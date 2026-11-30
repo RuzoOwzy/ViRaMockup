@@ -1,3 +1,12 @@
 [
-  { "name": "hello-world", "title": "Hello World (loader self-test)" }
+  {
+    "name": "template",
+    "title": "Template",
+    "description": "Starter mockup to copy. Shows the folder layout, assets and a second page."
+  },
+  {
+    "name": "VDesk",
+    "title": "VDesk",
+    "description": "VDesk IT help desk: screens and components from proposal section 8."
+  }
 ]

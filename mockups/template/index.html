@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template · ViRaMockup</title>
+<!--
+  TEMPLATE MOCKUP: copy this folder to start a new mockup.
+
+  Folder:    mockups/template/
+  First page (this file) is always index.html.
+  URL:       https://ruzoowzy.github.io/ViRaMockup/template
+             (also ?m=template, ?mockup=template, #template)
+
+  Rules:
+  - Link your own files with RELATIVE paths ("css/style.css", "images/logo.svg").
+    The loader sets <base> to this folder, so they resolve here.
+  - Never start a path with "/" — that points outside the repo.
+  - Extra pages sit next to index.html. "details.html" opens as
+    /ViRaMockup/template/details. Link to it as "../../template/details"
+    (pretty URL) or "details.html" (direct file); both work.
+-->
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Inline styles work too. */
+  .inline-ok { color: var(--ok); }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <img src="images/logo.svg" alt="" width="28" height="28">
+    <strong>Template mockup</strong>
+    <nav>
+      <a href="../../template" aria-current="page">Home</a>
+      <a href="../../template/details">Details page</a>
+      <a href="../../">All mockups</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Template mockup</h1>
+    <p class="lead">Copy <code>mockups/template/</code>, rename the folder, and edit. This page checks that everything a mockup needs is working. Same-page links work too: <a href="#layout">jump to the folder layout</a>.</p>
+
+    <ul class="checks" id="checks">
+      <li class="inline-ok">Inline &lt;style&gt; applied (this line is green)</li>
+      <li class="external-ok">css/style.css applied (this line is blue)</li>
+      <li><img src="images/logo.svg" alt="" width="16" height="16"> images/logo.svg loaded</li>
+    </ul>
+
+    <section class="card">
+      <h2>Interactive bit</h2>
+      <p>Clicking runs code from <code>js/app.js</code>.</p>
+      <button id="counter" class="btn">Clicked 0 times</button>
+    </section>
+
+    <section class="card" id="layout">
+      <h2>Folder layout</h2>
+<pre>mockups/template/
+├── index.html      ← first page (required)
+├── details.html    ← extra page → /template/details
+├── css/style.css
+├── js/app.js
+└── images/logo.svg</pre>
+    </section>
+  </main>
+
+  <script>
+    // Inline scripts run.
+    document.getElementById('checks').insertAdjacentHTML('beforeend', '<li class="inline-ok">Inline &lt;script&gt; ran</li>');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('checks').insertAdjacentHTML('beforeend', '<li class="inline-ok">DOMContentLoaded fired</li>');
+    });
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ViRaMockup</title>
+<meta name="description" content="One GitHub Pages site that hosts many HTML mockups, each in its own folder.">
 <style>
   :root { color-scheme: light dark; --bg:#fafafa; --fg:#1d1d1f; --muted:#6e6e73; --card:#fff; --line:#e3e3e8; --accent:#2563eb; }
   @media (prefers-color-scheme: dark) { :root { --bg:#111214; --fg:#ececf0; --muted:#9a9aa3; --card:#1b1c1f; --line:#2c2d31; --accent:#60a5fa; } }
@@ -15,6 +16,8 @@
   ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   a.card { display:block; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; color:var(--fg); text-decoration:none; }
   a.card:hover { border-color: var(--accent); }
+  a.card b { display:block; }
+  a.card span { color: var(--muted); font-size: 14px; }
   code { background: var(--card); border:1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
 </style>
 </head>
@@ -25,21 +28,27 @@
 /*
  * ViRaMockup loader
  * -----------------
- * Resolves a mockup name from the URL, fetches mockups/<name>.html and replaces
- * this whole document with it (document.open/write/close, so the mockup's
- * <style>, <link>, inline and external <script> all run as if loaded directly).
+ * Each mockup lives in its own folder:  mockups/<name>/index.html
+ * (plus any css/, js/, images/ or extra pages it needs).
  *
- * Supported URLs (all equivalent):
- *   /ViRaMockup/my-mockup          (pretty path; GitHub Pages serves 404.html,
- *                                   which bounces here as ?p=my-mockup)
- *   /ViRaMockup/?m=my-mockup
- *   /ViRaMockup/?mockup=my-mockup
- *   /ViRaMockup/#my-mockup
+ * The loader reads <name> from the URL, fetches that folder's index.html (or
+ * <page>.html for a sub-page) and replaces this whole document with it using
+ * document.open/write/close, so the mockup's styles and scripts run exactly as
+ * if it had been opened directly. A <base> tag pointing at the mockup's folder
+ * makes its relative links (css/style.css, images/logo.svg, details.html) work.
+ *
+ * URLs (all load mockups/<name>/index.html):
+ *   /ViRaMockup/<name>               pretty URL; 404.html bounces it here
+ *   /ViRaMockup/?m=<name>
+ *   /ViRaMockup/?mockup=<name>
+ *   /ViRaMockup/#<name>
+ * Sub-page (loads mockups/<name>/<page>.html):
+ *   /ViRaMockup/<name>/<page>        or ?m=<name>/<page>
  */
 (function () {
   var REPO = 'RuzoOwzy/ViRaMockup';
   var MOCKUP_DIR = 'mockups/';
-  var NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;   // no slashes, no "..", no protocol
+  var SEG_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;   // one path segment: no slashes, no "..", no protocol
 
   // Site root: on a github.io project site it is "/<repo>/", elsewhere "/".
   var segs = location.pathname.split('/').filter(Boolean);
@@ -47,25 +56,33 @@
   var ROOT = onProjectPages ? '/' + segs[0] + '/' : '/';
   var app = document.getElementById('app');
 
-  function resolveName() {
+  // Returns { name, page } or null. Query wins, then path, then a bare "#name".
+  // (Path beats hash so mockups that use hash routing, like "#/screen/2", keep working.)
+  function resolveTarget() {
     var q = new URLSearchParams(location.search);
-    var n = q.get('p') || q.get('m') || q.get('mockup');
-    if (!n && location.hash.length > 1) n = decodeURIComponent(location.hash.slice(1));
-    if (!n) {
+    var raw = q.get('p') || q.get('m') || q.get('mockup');
+    if (!raw) {
       var rest = location.pathname.slice(ROOT.length).replace(/\/+$/, '');
-      if (rest && rest !== 'index.html') n = rest;
+      if (rest && rest !== 'index.html') raw = rest;
     }
-    if (!n) return null;
-    return n.replace(/\.html?$/i, '');
+    if (!raw && location.hash.length > 1) {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (SEG_RE.test(h)) raw = h;
+    }
+    if (!raw) return null;
+    var parts = raw.replace(/^\/+|\/+$/g, '').split('/');
+    var page = parts[1] ? parts[1].replace(/\.html?$/i, '') : '';
+    return { name: parts[0], page: page, valid: parts.length <= 2 && parts.every(function (s) { return SEG_RE.test(s); }) };
   }
 
-  function prettyUrl(name) {
-    // Keep any extra query params (other than our own) and the hash.
+  function prettyUrl(t) {
+    // Keep extra query params (other than our own) and the hash.
     var q = new URLSearchParams(location.search);
     ['p', 'm', 'mockup'].forEach(function (k) { q.delete(k); });
     var qs = q.toString();
-    var hash = location.hash.slice(1) === name ? '' : location.hash;
-    return ROOT + encodeURIComponent(name) + (qs ? '?' + qs : '') + hash;
+    var hash = location.hash.slice(1) === t.name ? '' : location.hash;
+    var path = encodeURIComponent(t.name) + (t.page && t.page !== 'index' ? '/' + encodeURIComponent(t.page) : '');
+    return ROOT + path + (qs ? '?' + qs : '') + hash;
   }
 
   function escapeHtml(s) {
@@ -74,54 +91,90 @@
     });
   }
 
-  function render(name) {
-    var base = new URL(ROOT + MOCKUP_DIR, location.origin).href;
-    fetch(base + encodeURIComponent(name) + '.html', { cache: 'no-cache' })
+  function fetchMockup(t) {
+    var folder = new URL(ROOT + MOCKUP_DIR + encodeURIComponent(t.name) + '/', location.origin).href;
+    return fetch(folder + encodeURIComponent(t.page || 'index') + '.html', { cache: 'no-cache' })
       .then(function (r) {
         if (!r.ok) throw new Error(r.status === 404 ? 'not-found' : 'HTTP ' + r.status);
         return r.text();
       })
-      .then(function (html) {
-        // Show the pretty URL before swapping so the mockup sees its final location.
-        history.replaceState(null, '', prettyUrl(name));
-        // Make the mockup's relative URLs (css/js/img) resolve inside mockups/,
-        // unless the mockup declares its own <base>.
-        if (!/<base\s/i.test(html)) {
-          var tag = '<base href="' + base + '">';
-          html = /<head[^>]*>/i.test(html)
-            ? html.replace(/<head[^>]*>/i, function (m) { return m + tag; })
-            : tag + html;
-        }
-        document.open();
-        document.write(html);
-        document.close();
-      })
+      .then(function (html) { return { html: html, folder: folder }; });
+  }
+
+  // Runs inside the mockup before its own scripts. <base> makes relative URLs
+  // resolve against the mockup folder, which is right for css/js/images but wrong
+  // for same-page URLs: "#x" or "?y" would jump to /mockups/<name>/#x. This keeps
+  // hash and query URLs on the page's own (pretty) URL for history.pushState /
+  // replaceState and for <a href="#..."> links.
+  var SHIM = '<script>(function () {' +
+    'function fix(u) { if (u == null) return u; u = String(u);' +
+    ' return (u === "" || u.charAt(0) === "#" || u.charAt(0) === "?") ? new URL(u, location.href).href : u; }' +
+    '["pushState", "replaceState"].forEach(function (k) { var o = history[k];' +
+    ' history[k] = function (s, t, u) { return arguments.length > 2 ? o.call(this, s, t, fix(u)) : o.apply(this, arguments); }; });' +
+    'window.addEventListener("click", function (e) {' +
+    ' if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;' +
+    ' var a = e.target && e.target.closest && e.target.closest("a[href]");' +
+    ' if (!a || (a.target && a.target !== "_self")) return;' +
+    ' var h = a.getAttribute("href"); if (h.charAt(0) !== "#") return;' +
+    ' e.preventDefault(); if (location.hash === h || (h === "#" && !location.hash)) { var el = h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1))); el ? el.scrollIntoView() : h === "#" && scrollTo(0, 0); } else location.hash = h;' +
+    '});' +
+    '})();<\/script>';
+
+  function swapIn(t, res) {
+    var html = res.html;
+    // Show the pretty URL before swapping so the mockup sees its final location.
+    history.replaceState(null, '', prettyUrl(t));
+    // Relative URLs in the mockup resolve inside its own folder,
+    // unless the mockup declares its own <base>.
+    var inject = (/<base\s/i.test(html) ? '' : '<base href="' + res.folder + '">') + SHIM;
+    var HEAD_RE = /<head(\s[^>]*)?>/i;   // <head> or <head ...>, never <header>
+    html = HEAD_RE.test(html)
+      ? html.replace(HEAD_RE, function (m) { return m + inject; })
+      : inject + html;
+    document.open();
+    document.write(html);
+    document.close();
+  }
+
+  function load(t) {
+    fetchMockup(t)
       .catch(function (err) {
-        if (err.message === 'not-found') {
-          showIndex('Mockup <code>' + escapeHtml(name) + '</code> was not found.');
-        } else {
-          showIndex('Could not load <code>' + escapeHtml(name) + '</code>: ' + escapeHtml(err.message));
-        }
+        if (err.message !== 'not-found') throw err;
+        // GitHub Pages is case-sensitive: retry with the folder name's real casing.
+        return listMockups().then(function (items) {
+          var hit = items.filter(function (it) { return it.name.toLowerCase() === t.name.toLowerCase() && it.name !== t.name; })[0];
+          if (!hit) throw err;
+          t.name = hit.name;
+          return fetchMockup(t);
+        }, function () { throw err; });
+      })
+      .then(function (res) { swapIn(t, res); })
+      .catch(function (err) {
+        var label = escapeHtml(t.name + (t.page ? '/' + t.page : ''));
+        showIndex(err.message === 'not-found'
+          ? 'Mockup <code>' + label + '</code> was not found.'
+          : 'Could not load <code>' + label + '</code>: ' + escapeHtml(err.message));
       });
   }
 
-  // Mockup list: mockups/index.json if present (["a","b"] or [{"name","title"}]),
-  // otherwise the GitHub API listing of the mockups folder.
+  // Mockup list: mockups/index.json if present, otherwise the GitHub API
+  // listing of folders inside mockups/.
+  var listPromise = null;
   function listMockups() {
-    return fetch(ROOT + MOCKUP_DIR + 'index.json', { cache: 'no-cache' })
+    if (listPromise) return listPromise;
+    listPromise = fetch(ROOT + MOCKUP_DIR + 'index.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .catch(function () {
         return fetch('https://api.github.com/repos/' + REPO + '/contents/mockups')
           .then(function (r) { if (!r.ok) throw 0; return r.json(); })
           .then(function (files) {
-            return files
-              .filter(function (f) { return f.type === 'file' && /\.html$/i.test(f.name); })
-              .map(function (f) { return f.name.replace(/\.html$/i, ''); });
+            return files.filter(function (f) { return f.type === 'dir'; }).map(function (f) { return f.name; });
           });
       })
       .then(function (list) {
         return list.map(function (x) { return typeof x === 'string' ? { name: x, title: x } : x; });
       });
+    return listPromise;
   }
 
   function showIndex(message) {
@@ -133,24 +186,25 @@
     listMockups().then(function (items) {
       document.getElementById('list').innerHTML = items.length
         ? items.map(function (it) {
-            return '<li><a class="card" href="' + ROOT + encodeURIComponent(it.name) + '">' +
-              escapeHtml(it.title || it.name) + '</a></li>';
+            return '<li><a class="card" href="' + ROOT + encodeURIComponent(it.name) + '"><b>' +
+              escapeHtml(it.title || it.name) + '</b>' +
+              (it.description ? '<span>' + escapeHtml(it.description) + '</span>' : '') + '</a></li>';
           }).join('')
-        : '<li><p>No mockups yet. Add HTML files to <code>mockups/</code>.</p></li>';
+        : '<li><p>No mockups yet. Add a folder with an index.html to <code>mockups/</code>.</p></li>';
     }).catch(function () {
       document.getElementById('list').innerHTML = '<li><p>Could not load the mockup list.</p></li>';
     });
   }
 
-  var name = resolveName();
-  if (!name) {
-    if (location.search) history.replaceState(null, '', ROOT);
+  var target = resolveTarget();
+  if (!target) {
+    if (location.search) history.replaceState(null, '', ROOT + location.hash);
     showIndex();
-  } else if (!NAME_RE.test(name)) {
+  } else if (!target.valid) {
     history.replaceState(null, '', ROOT);
     showIndex('Invalid mockup name.');
   } else {
-    render(name);
+    load(target);
   }
 })();
 </script>

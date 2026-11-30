@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VDesk · Screens mockup</title>
+<!--
+  VDesk screens mockup (proposal section 8 "Screens and components").
+  Built on the ViRaSPA conventions: the same --vs-* theme variables ("Ink & Amber"),
+  the same app shell (vs-header, vs-sidebar + vs-menu, main#page-root), the same
+  component names (vs-stat-tile, vs-card, vs-table, vs-tabs) and hash routes.
+  Static mockup with demo data: nothing is saved or sent.
+-->
+<style>
+:root {
+  --vs-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --vs-font-size: 15px;
+  --vs-color-text: #182032;
+  --vs-color-text-muted: #5a6377;
+  --vs-color-background: #f5f6fa;
+  --vs-color-surface: #ffffff;
+  --vs-color-surface-muted: #eef0f6;
+  --vs-color-border: #dce0ea;
+  --vs-color-primary: #4f46e5;
+  --vs-color-primary-strong: #4338ca;
+  --vs-color-primary-soft: #eef0fd;
+  --vs-color-link: #4338ca;
+  --vs-color-danger: #c0392b;
+  --vs-color-success: #15803d;
+  --vs-color-warning: #b45309;
+  --vs-color-ink: #16203a;
+  --vs-color-ink-strong: #0e1528;
+  --vs-color-on-ink: #e6e9f5;
+  --vs-color-on-ink-muted: #aab2c8;
+  --vs-color-accent: #f5a524;
+  --vs-radius: 6px;
+  --vs-radius-large: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--vs-font-family); font-size: var(--vs-font-size); line-height: 1.5; color: var(--vs-color-text); background: var(--vs-color-background); }
+a { color: var(--vs-color-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+h1 { font-size: 1.45rem; margin: 0 0 .2rem; }
+h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+h3 { font-size: .95rem; margin: 0 0 .4rem; }
+.text-muted { color: var(--vs-color-text-muted); }
+.small { font-size: .85rem; }
+
+/* ---- mockup tools bar (outside the app) ---- */
+.mock-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding: .6rem 1.25rem; background: #fff; border-bottom: 1px solid var(--vs-color-border); }
+.mock-title { font-weight: 700; font-size: .95rem; }
+.mock-title span { color: var(--vs-color-text-muted); font-weight: 400; }
+.groups { display: flex; flex-wrap: wrap; gap: .3rem; }
+.groups button { display: flex; align-items: center; gap: .45rem; padding: .32rem .7rem; border: 1px solid var(--vs-color-border); border-radius: 999px; background: #fff; font-size: .85rem; }
+.groups button b { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--vs-color-surface-muted); font-size: .75rem; }
+.groups button.active { background: var(--vs-color-ink); border-color: var(--vs-color-ink); color: var(--vs-color-on-ink); }
+.groups button.active b { background: var(--vs-color-accent); color: var(--vs-color-ink); }
+.mock-tools { margin-left: auto; display: flex; align-items: center; gap: 1rem; font-size: .85rem; color: var(--vs-color-text-muted); }
+.mock-tools label { display: flex; align-items: center; gap: .35rem; cursor: pointer; }
+
+/* ---- flow strip ---- */
+.flow { display: flex; align-items: center; gap: .25rem; padding: .55rem 1.25rem; background: var(--vs-color-surface-muted); border-bottom: 1px solid var(--vs-color-border); overflow-x: auto; font-size: .83rem; }
+.flow .lbl { color: var(--vs-color-text-muted); margin-right: .4rem; white-space: nowrap; font-weight: 600; }
+.flow button { white-space: nowrap; padding: .22rem .6rem; border: 1px solid transparent; border-radius: var(--vs-radius); background: transparent; color: var(--vs-color-text); }
+.flow button:hover { background: #fff; border-color: var(--vs-color-border); }
+.flow button.active { background: #fff; border-color: var(--vs-color-primary); color: var(--vs-color-primary-strong); font-weight: 600; }
+.flow .sep { color: #9aa2b5; }
+
+/* ---- ViRaSPA app shell ---- */
+vs-header, vs-sidebar, vs-stat-tile, vs-card, vs-table, vs-tabs, vs-brand, vs-menu, vs-user-menu { display: block; }
+vs-header { background: var(--vs-color-ink); color: var(--vs-color-on-ink); position: sticky; top: 0; z-index: 20; }
+vs-header .header { display: flex; align-items: center; gap: 1rem; min-height: 3.25rem; padding: .5rem 1.25rem; }
+vs-brand { display: flex; align-items: center; gap: .55rem; font-weight: 700; letter-spacing: .01em; }
+vs-brand .mark { width: 26px; height: 26px; }
+vs-brand small { font-weight: 400; color: var(--vs-color-on-ink-muted); margin-left: .25rem; }
+vs-header .middle { flex: 1; }
+vs-header .end { display: flex; align-items: center; gap: .6rem; }
+.language-picker { background: transparent; border: 1px solid rgba(255,255,255,.25); border-radius: var(--vs-radius); padding: .2rem .4rem; color: var(--vs-color-on-ink); font-size: .85rem; }
+.language-picker option { color: #182032; }
+.bell { position: relative; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: var(--vs-radius); }
+.bell:hover { background: rgba(255,255,255,.12); }
+.bell i { position: absolute; top: 3px; right: 3px; min-width: 15px; height: 15px; border-radius: 8px; background: var(--vs-color-accent); color: var(--vs-color-ink); font: 700 10px/15px var(--vs-font-family); text-align: center; font-style: normal; }
+vs-user-menu { display: flex; align-items: center; gap: .5rem; padding: .2rem .5rem; border-radius: var(--vs-radius); font-size: .88rem; }
+vs-user-menu .avatar { width: 2rem; height: 2rem; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; font-weight: 700; font-size: .78rem; }
+.app-body { display: flex; min-height: calc(100vh - 3.25rem - 92px); }
+vs-sidebar { flex: none; width: 15.5rem; background: var(--vs-color-ink); color: var(--vs-color-on-ink); padding: .5rem; }
+vs-sidebar .side-head { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--vs-color-on-ink-muted); padding: .6rem .7rem .3rem; }
+vs-menu .link { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .38rem .7rem; border: 0; border-radius: var(--vs-radius); background: transparent; color: inherit; text-align: left; font-size: .9rem; opacity: .9; }
+vs-menu .link:hover { background: rgba(255,255,255,.12); opacity: 1; }
+vs-menu .link.active { background: rgba(255,255,255,.2); font-weight: 600; opacity: 1; }
+vs-menu .link.sub { padding-left: 1.8rem; font-size: .83rem; color: var(--vs-color-on-ink-muted); }
+vs-menu .link.sub.active { color: var(--vs-color-on-ink); }
+vs-menu .link .pp { margin-left: auto; }
+main#page-root { flex: 1; min-width: 0; padding: 1.25rem 1.5rem 3rem; position: relative; }
+
+/* phase badges */
+.pp { display: inline-block; padding: 0 .35rem; border-radius: 4px; font: 700 .68rem/1.35 var(--vs-font-family); color: #fff; vertical-align: middle; }
+.pp.p1 { background: #4f46e5; } .pp.p2 { background: #b45309; } .pp.p3 { background: #15803d; }
+vs-sidebar .pp.p1 { background: rgba(255,255,255,.22); }
+
+/* ---- page building blocks ---- */
+.app-page { max-width: 1180px; }
+.page-head { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.page-head .grow { flex: 1; min-width: 14rem; }
+.crumbs { font-size: .8rem; color: var(--vs-color-text-muted); margin-bottom: .2rem; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; padding: .45rem 1rem; border: 0; border-radius: var(--vs-radius); background: var(--vs-color-primary); color: #fff; font-weight: 600; font-size: .88rem; }
+.btn:hover { background: var(--vs-color-primary-strong); }
+.btn.ghost { background: #fff; color: var(--vs-color-text); border: 1px solid var(--vs-color-border); font-weight: 500; }
+.btn.ghost:hover { background: var(--vs-color-surface-muted); }
+.btn.danger { background: var(--vs-color-danger); }
+.btn.sm { padding: .25rem .6rem; font-size: .8rem; }
+.surface { background: var(--vs-color-surface); border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-large); padding: 1rem 1.15rem; }
+.grid { display: grid; gap: 1rem; }
+.g2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g-side { grid-template-columns: minmax(0,1fr) 20rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .8rem; margin-bottom: 1rem; }
+vs-stat-tile .tile { height: 100%; padding: .85rem 1rem; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-large); background: #fff; }
+vs-stat-tile .label { color: var(--vs-color-text-muted); font-size: .8rem; font-weight: 600; }
+vs-stat-tile .value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin: .3rem 0 .1rem; }
+vs-stat-tile .trend { font-size: .78rem; color: var(--vs-color-text-muted); }
+vs-stat-tile .trend.up { color: var(--vs-color-success); } vs-stat-tile .trend.down { color: var(--vs-color-danger); }
+vs-card .card { padding: .85rem 1rem; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-large); background: #fff; height: 100%; }
+vs-table .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+vs-table .toolbar .spacer { flex: 1; }
+.search, .inp, select.inp, textarea.inp { padding: .42rem .6rem; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius); background: #fff; width: 100%; }
+.search { width: min(100%, 17rem); }
+textarea.inp { min-height: 4.5rem; resize: vertical; }
+vs-table .scroll { overflow: auto; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius); background: #fff; }
+table.t { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+table.t th { text-align: left; background: var(--vs-color-surface-muted); padding: .5rem .65rem; font-weight: 600; font-size: .8rem; color: #3c4559; border-bottom: 1px solid var(--vs-color-border); white-space: nowrap; }
+table.t td { padding: .5rem .65rem; border-bottom: 1px solid var(--vs-color-border); vertical-align: top; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t tr.click:hover td { background: #f8f9fc; cursor: pointer; }
+.chip { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 600; background: var(--vs-color-surface-muted); color: #3c4559; white-space: nowrap; }
+.chip.red { background: #fbe9e7; color: #a93226; } .chip.amber { background: #fdf1de; color: #8a4b08; } .chip.green { background: #e5f4ea; color: #146c35; } .chip.blue { background: var(--vs-color-primary-soft); color: var(--vs-color-primary-strong); } .chip.ink { background: var(--vs-color-ink); color: var(--vs-color-on-ink); }
+.timer { font-weight: 600; font-size: .8rem; white-space: nowrap; }
+.timer.ok { color: var(--vs-color-success); } .timer.risk { color: var(--vs-color-warning); } .timer.late { color: var(--vs-color-danger); }
+.fld { margin-bottom: .75rem; }
+.fld label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: .2rem; color: #3c4559; }
+.fld .hint { font-size: .76rem; color: var(--vs-color-text-muted); margin-top: .15rem; }
+.row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.kv { display: grid; grid-template-columns: 8.5rem 1fr; gap: .3rem .6rem; font-size: .86rem; }
+.kv dt { color: var(--vs-color-text-muted); } .kv dd { margin: 0; }
+vs-tabs .tabs { display: flex; gap: .2rem; border-bottom: 1px solid var(--vs-color-border); margin-bottom: .8rem; }
+vs-tabs .tab { padding: .45rem .8rem; border: 0; background: transparent; border-bottom: 2px solid transparent; margin-bottom: -1px; font-size: .88rem; color: var(--vs-color-text-muted); }
+vs-tabs .tab.on { border-bottom-color: var(--vs-color-primary); color: var(--vs-color-text); font-weight: 600; }
+.msg { border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-large); padding: .6rem .8rem; margin-bottom: .6rem; background: #fff; font-size: .88rem; }
+.msg .who { font-size: .78rem; color: var(--vs-color-text-muted); margin-bottom: .2rem; display: flex; gap: .5rem; }
+.msg.note { background: #fffaf0; border-color: #f0dcb4; }
+.msg.mine { background: var(--vs-color-primary-soft); border-color: #d6d9fb; }
+.msg.sys { background: transparent; border-style: dashed; color: var(--vs-color-text-muted); font-size: .8rem; padding: .35rem .7rem; }
+.tl { list-style: none; margin: 0; padding: 0 0 0 .9rem; border-left: 2px solid var(--vs-color-border); font-size: .82rem; }
+.tl li { position: relative; padding: 0 0 .65rem .5rem; }
+.tl li::before { content: ""; position: absolute; left: -1.27rem; top: .35rem; width: .55rem; height: .55rem; border-radius: 50%; background: #fff; border: 2px solid var(--vs-color-primary); }
+.tl time { color: var(--vs-color-text-muted); margin-right: .35rem; }
+.empty-ph { display: grid; place-items: center; min-height: 7rem; border: 1px dashed #c6ccda; border-radius: var(--vs-radius); color: var(--vs-color-text-muted); font-size: .82rem; text-align: center; padding: .5rem; }
+.bar { height: 8px; border-radius: 4px; background: var(--vs-color-surface-muted); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--vs-color-primary); }
+.swatch { display: inline-block; width: 1rem; height: 1rem; border-radius: 3px; vertical-align: -3px; border: 1px solid rgba(0,0,0,.1); }
+.chk { display: inline-block; width: 1rem; height: 1rem; border: 1.5px solid #9aa2b5; border-radius: 3px; vertical-align: -3px; }
+.chk.on { background: var(--vs-color-primary); border-color: var(--vs-color-primary); position: relative; }
+.chk.on::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.toggle { display: inline-block; width: 2.1rem; height: 1.2rem; border-radius: 1rem; background: #c6ccda; position: relative; vertical-align: middle; }
+.toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: .9rem; height: .9rem; border-radius: 50%; background: #fff; }
+.toggle.on { background: var(--vs-color-success); } .toggle.on::after { left: auto; right: 2px; }
+
+/* component markers (switchable) */
+.cmp { position: relative; border-radius: var(--vs-radius-large); }
+body.show-labels .cmp { outline: 1.5px dashed #c9cfe0; outline-offset: 3px; }
+body.show-labels .cmp > .cmp-tag { display: inline-flex; }
+.cmp-tag { display: none; position: absolute; top: -.7rem; right: .5rem; z-index: 3; align-items: center; gap: .3rem; padding: .05rem .45rem; border-radius: 4px; background: #fff; border: 1px solid #c9cfe0; font-size: .7rem; font-weight: 600; color: #3c4559; white-space: nowrap; cursor: pointer; }
+.cmp.focus { outline: 2px solid var(--vs-color-accent) !important; outline-offset: 3px; }
+.cmp.focus > .cmp-tag { display: inline-flex; border-color: var(--vs-color-accent); background: #fff7e8; }
+
+/* screen info panel */
+.info { position: sticky; top: 4.5rem; }
+.info .phase-line { display: flex; gap: .4rem; align-items: center; margin: .2rem 0 .5rem; font-size: .8rem; color: var(--vs-color-text-muted); }
+.info ul { margin: .4rem 0 .8rem; padding-left: 1.1rem; font-size: .85rem; }
+.info li { margin-bottom: .2rem; }
+.info .next { display: flex; gap: .4rem; flex-wrap: wrap; }
+.layout-split { display: grid; grid-template-columns: minmax(0,1fr) 18.5rem; gap: 1.25rem; align-items: start; }
+
+/* phone frame */
+.phone-wrap { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.phone { width: 330px; min-height: 640px; border: 10px solid #1d2435; border-radius: 34px; background: #f5f6fa; overflow: hidden; box-shadow: 0 6px 22px rgba(22,32,58,.18); display: flex; flex-direction: column; }
+.phone .status { display: flex; justify-content: space-between; padding: .3rem .9rem; font-size: .7rem; background: #fff; color: #3c4559; }
+.phone .url { margin: 0 .6rem .4rem; padding: .25rem .6rem; border-radius: 999px; background: var(--vs-color-surface-muted); font-size: .7rem; color: var(--vs-color-text-muted); text-align: center; }
+.phone .top { background: var(--vs-color-ink); color: var(--vs-color-on-ink); padding: .7rem .9rem; }
+.phone .top b { display: block; font-size: .95rem; }
+.phone .top span { font-size: .75rem; color: var(--vs-color-on-ink-muted); }
+.phone .body { padding: .9rem; flex: 1; font-size: .86rem; }
+.phone .body .btn { width: 100%; justify-content: center; }
+.pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+.pick button { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: .6rem .2rem; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-large); background: #fff; font-size: .75rem; }
+.pick button svg { width: 24px; height: 24px; stroke: var(--vs-color-ink); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pick button.on { border-color: var(--vs-color-primary); background: var(--vs-color-primary-soft); }
+.loc { display: flex; align-items: center; gap: .4rem; padding: .45rem .6rem; background: #fff; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius); font-size: .8rem; margin-bottom: .7rem; }
+.otp { display: flex; gap: .35rem; justify-content: center; margin: .5rem 0; }
+.otp span { width: 2.2rem; height: 2.6rem; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius); background: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; }
+.stars { display: flex; gap: .3rem; justify-content: center; font-size: 1.6rem; color: #c6ccda; }
+.stars .on { color: var(--vs-color-accent); }
+.steps-mini { display: flex; gap: .3rem; margin-bottom: .7rem; }
+.steps-mini i { flex: 1; height: 4px; border-radius: 2px; background: #d7dbe6; }
+.steps-mini i.on { background: var(--vs-color-primary); }
+.phone .tabbar { display: flex; border-top: 1px solid var(--vs-color-border); background: #fff; }
+.phone .tabbar span { flex: 1; text-align: center; padding: .5rem 0; font-size: .7rem; color: var(--vs-color-text-muted); }
+.phone .tabbar span.on { color: var(--vs-color-primary-strong); font-weight: 700; }
+.phone .tkt { background: #fff; border: 1px solid var(--vs-color-border); border-radius: var(--vs-radius-large); padding: .55rem .7rem; margin-bottom: .5rem; }
+
+/* overlay dialog inside page */
+.dlg-back { position: absolute; inset: 0; background: rgba(22,32,58,.38); display: flex; justify-content: center; align-items: flex-start; padding-top: 5rem; z-index: 10; }
+.dlg { width: min(30rem, 92%); background: #fff; border-radius: var(--vs-radius-large); box-shadow: 0 12px 34px rgba(0,0,0,.25); }
+.dlg .dh { display: flex; justify-content: space-between; align-items: center; padding: .8rem 1rem; border-bottom: 1px solid var(--vs-color-border); font-weight: 700; }
+.dlg .db { padding: 1rem; }
+.dlg .df { display: flex; justify-content: flex-end; gap: .5rem; padding: .7rem 1rem; border-top: 1px solid var(--vs-color-border); background: #fafbfd; border-radius: 0 0 var(--vs-radius-large) var(--vs-radius-large); }
+.x { border: 0; background: transparent; font-size: 1.2rem; line-height: 1; color: var(--vs-color-text-muted); }
+
+/* sign-in */
+.signin { max-width: 24rem; margin: 2rem auto; }
+.signin .surface { padding: 1.5rem; }
+.or { display: flex; align-items: center; gap: .6rem; color: var(--vs-color-text-muted); font-size: .8rem; margin: .9rem 0; }
+.or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--vs-color-border); }
+
+/* wallboard */
+.wall { background: var(--vs-color-ink-strong); color: var(--vs-color-on-ink); border-radius: var(--vs-radius-large); padding: 1.2rem; }
+.wall .big { display: grid; grid-template-columns: repeat(4,1fr); gap: .8rem; margin-bottom: 1rem; }
+.wall .big div { background: rgba(255,255,255,.06); border-radius: var(--vs-radius); padding: .8rem; }
+.wall .big b { display: block; font-size: 2.2rem; line-height: 1.1; }
+.wall table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.wall td { padding: .45rem .5rem; border-top: 1px solid rgba(255,255,255,.1); }
+
+.mock-foot { padding: .8rem 1.25rem; font-size: .76rem; color: var(--vs-color-text-muted); border-top: 1px solid var(--vs-color-border); background: #fff; }
+@media (max-width: 1100px) { .layout-split, .g-side { grid-template-columns: 1fr; } .info { position: static; } }
+@media (max-width: 760px) { vs-sidebar { display: none; } .g2, .g3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="mock-bar">
+  <div class="mock-title">VDesk screens mockup <span>· proposal section 8</span></div>
+  <div class="groups" id="groups"></div>
+  <div class="mock-tools">
+    <label><input type="checkbox" id="lbls"> Show component labels</label>
+  </div>
+</div>
+<div class="flow" id="flow"></div>
+
+<div id="app">
+  <vs-header>
+    <div class="header">
+      <vs-brand>
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#0e1528"/><path d="M18 22 L50 82 L82 22" fill="none" stroke="#f5a524" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 22 L50 49 L64 22" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        VDesk <small id="hdr-ctx">Demo Hotel Group</small>
+      </vs-brand>
+      <div class="middle"></div>
+      <div class="end">
+        <select class="language-picker" aria-label="Language"><option>English</option><option>Español</option></select>
+        <span class="bell" title="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i>3</i></span>
+        <vs-user-menu><span class="avatar">CM</span><span>Carlos Mora</span></vs-user-menu>
+      </div>
+    </div>
+  </vs-header>
+  <div class="app-body">
+    <vs-sidebar>
+      <div class="side-head" id="side-head">Screens</div>
+      <vs-menu id="menu"></vs-menu>
+    </vs-sidebar>
+    <main id="page-root"></main>
+  </div>
+</div>
+<div class="mock-foot">Mockup for discussion only. Demo data, no real system behind it. Final layout, colours and wording are agreed during design week. Built on ViRaSPA conventions (shell, theme variables, components).</div>
+
+<script>
+/* ------------------------------------------------------------------ icons */
+const IC = {
+  wifi: '<svg viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0"/><path d="M6 12.5a9 9 0 0 1 12 0"/><path d="M9 16a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/></svg>',
+  tv: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></svg>',
+  print: '<svg viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/></svg>',
+  dots: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>',
+};
+
+/* ------------------------------------------------------------------ helpers */
+const pp = p => `<span class="pp p${p}">P${p}</span>`;
+let FOCUS = null;
+const cmp = (id, label, p, html) => `<div class="cmp${FOCUS === id ? ' focus' : ''}" data-cmp="${id}"><span class="cmp-tag" data-go="${id}">${label} ${pp(p)}</span>${html}</div>`;
+const tile = (l, v, t, cls = '') => `<vs-stat-tile><div class="tile"><div class="label">${l}</div><div class="value">${v}</div><div class="trend ${cls}">${t}</div></div></vs-stat-tile>`;
+const table = (cols, rows, opts = {}) => `<vs-table>${opts.toolbar ? `<div class="toolbar">${opts.toolbar}</div>` : ''}<div class="scroll"><table class="t"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${opts.click ? 'click' : ''}" ${opts.click ? `data-go="${opts.click}"` : ''}>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></vs-table>`;
+const head = (crumb, title, sub, actions = '') => `<div class="page-head"><div class="grow"><div class="crumbs">${crumb}</div><h1>${title}</h1>${sub ? `<div class="text-muted small">${sub}</div>` : ''}</div><div class="row">${actions}</div></div>`;
+const fld = (l, ctrl, hint = '') => `<div class="fld"><label>${l}</label>${ctrl}${hint ? `<div class="hint">${hint}</div>` : ''}</div>`;
+const inp = v => `<input class="inp" value="${v}">`;
+const sel = (opts) => `<select class="inp">${opts.map(o => `<option>${o}</option>`).join('')}</select>`;
+const tabs = (items, on = 0) => `<vs-tabs><div class="tabs">${items.map((t, i) => `<button class="tab ${i === on ? 'on' : ''}">${t}</button>`).join('')}</div></vs-tabs>`;
+const timer = (t, c) => `<span class="timer ${c}">${t}</span>`;
+const dlg = (title, body, foot) => `<div class="dlg-back"><div class="dlg"><div class="dh">${title}<button class="x" data-close>×</button></div><div class="db">${body}</div><div class="df">${foot}</div></div></div>`;
+const phone = (url, top, sub, body, tabbar = '') => `<div class="phone"><div class="status"><span>9:41</span><span>4G ▪▪▪</span></div><div class="url">${url}</div><div class="top"><b>${top}</b><span>${sub}</span></div><div class="body">${body}</div>${tabbar}</div>`;
+
+/* ------------------------------------------------------------------ screens
+   Each group: pages (from section 8) with their components. A component view
+   shows its parent page with that component highlighted (or opened). */
+const G = [
+ { id: 'A', name: 'Guest and public pages', short: 'Guest pages', side: 'Guest pages · no password',
+   flow: ['a-help', 'a-picker', 'a-media', 'a-self', 'a-verify', 'a-track', 'a-confirm', 'a-rate'],
+   pages: [
+    { id: 'a-help', t: 'Guest help page', p: 1, u: 'Guests, visitors', d: 'Opens when a QR code is scanned. Location is filled in automatically; the guest picks the problem, types or records it, and sends.',
+      comps: [['a-picker', 'Problem picker', 1, 'Large picture buttons: Wi-Fi, TV, phone, key card, printer, other.'], ['a-verify', 'Contact and verification', 1, 'Name plus phone or email; a one-time code confirms it. Email code in P1, SMS/WhatsApp code in P2.'], ['a-media', 'Photo and voice note', 2, 'Photo upload in P1; voice note with automatic transcript in P2.'], ['a-self', 'Self-help suggestions', 2, 'Shows known fixes before sending, e.g. how to join Wi-Fi.']] },
+    { id: 'a-track', t: 'Ticket tracking page', p: 1, u: 'Requesters', d: 'Opened from the link the requester receives. Shows progress and the conversation.',
+      comps: [['a-confirm', 'Confirm or reopen', 1, '"Yes, it works" or "Still a problem" buttons after the fix.'], ['a-rate', 'Rating form', 1, '1 to 5 stars and an optional comment.']] },
+   ] },
+ { id: 'B', name: 'Sign-in and personal pages', short: 'Sign-in', side: 'Sign-in and profile',
+   flow: ['b-signin', 'b-2fa', 'b-sso', 'b-forgot', 'b-profile'],
+   pages: [
+    { id: 'b-signin', t: 'Sign-in', p: 1, u: 'All accounts', d: 'Username and password for staff, IT and managers.',
+      comps: [['b-forgot', 'Forgot password', 1, 'Reset by email link.'], ['b-2fa', 'Two-step verification', 2, 'Extra code for administrators and managers.'], ['b-sso', 'Sign in with Microsoft or Google', 3, 'For companies that already use these accounts.']] },
+    { id: 'b-profile', t: 'My profile', p: 1, u: 'All accounts', d: 'Name, photo, language, password, which alerts I receive.', comps: [] },
+   ] },
+ { id: 'C', name: 'IT workspace', short: 'IT workspace', side: 'IT workspace',
+   flow: ['c-new', 'c-queue', 'c-ticket', 'c-similar', 'c-colleague', 'c-escalate', 'c-resolve', 'c-history'],
+   pages: [
+    { id: 'c-queue', t: 'My queue', p: 1, u: 'IT team', d: "The agent's list of tickets with colour timers (green, amber, red), filters and search.", comps: [['c-teamq', 'Team and branch queues', 1, 'Tickets waiting for any agent in my team or branch.']] },
+    { id: 'c-ticket', t: 'Ticket details', p: 1, u: 'IT team', d: 'Everything about one ticket in a single screen.',
+      comps: [['c-conv', 'Conversation panel', 1, 'Replies the requester sees, and internal notes only IT sees.'], ['c-colleague', 'Ask a colleague', 1, 'Invite another IT person, from any branch, into the ticket.'], ['c-escalate', 'Escalate to HQ', 1, 'Hand over with a reason; HQ sees all history.'], ['c-resolve', 'Resolve form', 1, 'Fix note, resolution type, time spent, and the device worked on.'], ['c-history', 'History timeline', 1, 'Every change with who, when and from where.'], ['c-similar', 'Similar solved tickets (AI)', 2, 'Shows past fixes for problems like this one.'], ['c-canned', 'Ready-made replies', 2, 'One-click answers in Spanish and English.'], ['c-draft', 'Draft reply (AI)', 3, 'Suggests a reply the agent can edit before sending.']] },
+    { id: 'c-new', t: 'New ticket on behalf', p: 1, u: 'Front desk, IT', d: 'Front desk or IT logs a ticket for a guest or colleague, keeping the guest as the requester.', comps: [] },
+    { id: 'c-requesters', t: 'Requesters', p: 1, u: 'IT team', d: 'People who have asked for help: guests, visitors, staff. Search, see their tickets.', comps: [] },
+    { id: 'c-devices', t: 'Devices', p: 1, u: 'IT team', d: "Register of TVs, access points, POS terminals, PCs and printers, with each device's ticket history.", comps: [['c-qr', 'QR labels for devices', 2, 'Print a sticker so the next ticket captures the device automatically.']] },
+    { id: 'c-kb', t: 'Knowledge base', p: 2, u: 'IT, staff', d: 'How-to articles, written by IT or created from a good fix.', comps: [] },
+    { id: 'c-outage', t: 'Outage notices', p: 2, u: 'IT leads', d: '"Wi-Fi down in Tower B until 15:00": shown to anyone about to report it.', comps: [] },
+    { id: 'c-maint', t: 'Planned maintenance', p: 2, u: 'IT leads', d: 'Repeating checks, e.g. test all POS printers every first Monday.', comps: [] },
+   ] },
+ { id: 'D', name: 'Management', short: 'Management', side: 'Management',
+   flow: ['d-dash', 'd-widgets', 'd-wall', 'd-reports', 'd-sched'],
+   pages: [
+    { id: 'd-dash', t: 'Dashboard', p: 1, u: 'Managers, IT leads', d: 'Live figures for my branch or the whole group.', comps: [['d-widgets', 'Arrange my widgets', 2, 'Each user chooses and orders the charts they see.'], ['d-wall', 'TV wallboard mode', 2, 'Full-screen view for the IT office.']] },
+    { id: 'd-reports', t: 'Reports', p: 1, u: 'Managers, IT leads', d: 'Standard reports with filters by date, branch and category; export to PDF and Excel.', comps: [['d-sched', 'Scheduled reports', 2, 'Any report emailed automatically, e.g. every Monday at 07:00.']] },
+   ] },
+ { id: 'E', name: 'Settings and administration', short: 'Settings', side: 'Settings',
+   flow: ['e-company', 'e-branches', 'e-locations', 'e-users', 'e-roles', 'e-categories', 'e-priorities', 'e-routing', 'e-templates', 'e-connections'],
+   pages: [
+    { id: 'e-company', t: 'Company profile and look', p: 1, u: 'Administrator', d: 'Name, logo, colours, default language, time zone.', comps: [] },
+    { id: 'e-branches', t: 'Branches', p: 1, u: 'Administrator', d: 'Each hotel or office: address, time zone, language.', comps: [['e-hours', 'Working hours and holidays', 1, 'Used to count time targets correctly per branch.']] },
+    { id: 'e-locations', t: 'Locations', p: 1, u: 'Administrator', d: 'Tree of places: building, floor, room, restaurant, bar, pool, lobby.', comps: [['e-qrprint', 'QR code printing', 1, 'Print QR stickers for rooms, tables and counters.']] },
+    { id: 'e-users', t: 'Users', p: 1, u: 'Administrator', d: 'Invite, edit, deactivate; set branch and team.', comps: [] },
+    { id: 'e-roles', t: 'Roles and permissions', p: 1, u: 'Administrator', d: 'Ready roles (Agent, IT lead, Manager, Front desk…) and a tick-box grid to adjust what each role can do.', comps: [] },
+    { id: 'e-teams', t: 'Teams and skills', p: 1, u: 'Administrator', d: 'Group agents (e.g. Network team) and tag skills (Wi-Fi, POS).', comps: [] },
+    { id: 'e-categories', t: 'Categories', p: 1, u: 'Administrator', d: 'Problem types in levels, e.g. Network > Wi-Fi > Can\'t connect.', comps: [['e-fields', 'Extra questions per category', 1, 'e.g. for POS: terminal number and outlet.']] },
+    { id: 'e-priorities', t: 'Priorities and time targets', p: 1, u: 'Administrator', d: 'The rule grid that sets priority, and reply/fix times for each level.', comps: [] },
+    { id: 'e-routing', t: 'Assignment rules', p: 1, u: 'Administrator', d: 'Who receives which ticket: by branch, category, skill, in turn or least busy.', comps: [] },
+    { id: 'e-statuses', t: 'Ticket statuses', p: 1, u: 'Administrator', d: 'Rename or add steps such as "Waiting for vendor".', comps: [] },
+    { id: 'e-templates', t: 'Message templates', p: 1, u: 'Administrator', d: 'Wording of emails and messages, per language.', comps: [] },
+    { id: 'e-connections', t: 'Connections', p: 1, u: 'Administrator', d: 'Email server (P1); SMS, WhatsApp, AI (P2); booking system, API keys, webhooks (P3).', comps: [] },
+    { id: 'e-privacy', t: 'Privacy and data keeping', p: 2, u: 'Administrator', d: 'How long guest details are kept before being removed.', comps: [] },
+    { id: 'e-activity', t: 'Activity log', p: 1, u: 'Administrator', d: 'Who did what, searchable and exportable.', comps: [] },
+   ] },
+ { id: 'F', name: 'Mobile apps (Android and iPhone)', short: 'Mobile apps', side: 'Mobile apps',
+   flow: ['f-agent', 'f-self'],
+   pages: [
+    { id: 'f-agent', t: 'IT agent app', p: 3, u: 'IT team', d: 'Queue, ticket chat, alerts, device QR scanning with the camera.', comps: [] },
+    { id: 'f-self', t: 'Self-help app', p: 3, u: 'Staff', d: 'For staff to report and follow their tickets, with alerts.', comps: [] },
+   ] },
+ { id: 'G', name: 'Viramol platform console', short: 'Platform', side: 'Viramol console',
+   flow: ['g-companies', 'g-signup'],
+   pages: [
+    { id: 'g-companies', t: 'Company accounts', p: 1, u: 'Viramol', d: 'Viramol creates and manages each customer company and its web address.', comps: [] },
+    { id: 'g-signup', t: 'Self sign-up and plans', p: 3, u: 'Viramol', d: 'Other companies can open an account and subscribe online.', comps: [] },
+   ] },
+];
+
+// index: view id -> {group, page, comp}
+const IDX = {};
+G.forEach(g => g.pages.forEach(pg => {
+  IDX[pg.id] = { g, pg, comp: null };
+  pg.comps.forEach(c => { IDX[c[0]] = { g, pg, comp: { id: c[0], t: c[1], p: c[2], d: c[3] } }; });
+}));
+
+/* ------------------------------------------------------------------ renderers */
+const R = {};
+
+/* ---- A: guest pages (phone) ---- */
+R['a-help'] = v => {
+  const verify = v === 'a-verify';
+  if (verify) {
+    return phone('demohotels.vdesk.app/h/k3Vx9QpL', 'Demo Hotel San José', 'IT help · Tower B · Room 214',
+      `<div class="steps-mini"><i class="on"></i><i class="on"></i><i></i></div>
+       ${cmp('a-verify', 'Contact and verification', 1, `
+       <h3>How can we reach you?</h3>
+       <p class="text-muted small" style="margin-top:0">We'll send updates and a link to follow your request.</p>
+       ${fld('Your name', inp('Ana López'))}
+       ${fld('Phone or email', inp('+506 7000 1122'), 'Code by email now; by SMS or WhatsApp in Phase 2')}
+       <div class="small" style="text-align:center;margin-top:.6rem">Enter the 6-digit code we sent</div>
+       <div class="otp"><span>4</span><span>8</span><span>1</span><span>2</span><span></span><span></span></div>
+       <div class="small text-muted" style="text-align:center;margin-bottom:.8rem">Resend in 0:42</div>
+       <button class="btn" data-go="a-track">Confirm and send</button>`)}`);
+  }
+  return phone('demohotels.vdesk.app/h/k3Vx9QpL', 'Demo Hotel San José', 'IT help · Tower B · Room 214',
+    `<div class="steps-mini"><i class="on"></i><i></i><i></i></div>
+     <div class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5a6377" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Room 214 · Tower B <a class="small" style="margin-left:auto">Change</a></div>
+     ${cmp('a-picker', 'Problem picker', 1, `<h3>What is the problem?</h3>
+       <div class="pick">
+        <button>${IC.wifi}Wi-Fi</button><button class="on">${IC.tv}TV</button><button>${IC.phone}Phone</button>
+        <button>${IC.key}Key card</button><button>${IC.print}Printer</button><button>${IC.dots}Other</button>
+       </div>`)}
+     <div style="height:.7rem"></div>
+     ${cmp('a-self', 'Self-help suggestions', 2, `<div class="surface" style="padding:.55rem .7rem;font-size:.8rem;background:#fffaf0;border-color:#f0dcb4">
+       <b>Try this first:</b> press <i>Source</i> on the remote and choose <i>HDMI 1</i>. Still no picture? Send your request below.</div>`)}
+     <div style="height:.7rem"></div>
+     ${fld('Tell us more (optional)', '<textarea class="inp" style="min-height:3.2rem">Screen says "No signal" on every channel.</textarea>')}
+     ${cmp('a-media', 'Photo and voice note', 2, `<div class="row" style="gap:.4rem"><button class="btn ghost sm" style="flex:1;justify-content:center">Add photo</button><button class="btn ghost sm" style="flex:1;justify-content:center">Record voice</button></div>
+       <div class="small text-muted" style="margin-top:.3rem">IMG_2041.jpg added · Voice note 0:12 (transcript in Phase 2)</div>`)}
+     <div style="height:.8rem"></div>
+     <button class="btn" data-go="a-verify">Next</button>`);
+};
+['a-picker', 'a-media', 'a-self', 'a-verify'].forEach(k => R[k] = R['a-help']);
+
+R['a-track'] = v => {
+  const resolved = v === 'a-confirm' || v === 'a-rate';
+  const rate = v === 'a-rate';
+  let body = `<div class="small text-muted">Ticket</div><div style="font-weight:700;font-size:1.05rem;margin-bottom:.4rem">SJO-27-000123</div>
+    <div class="row" style="margin-bottom:.7rem"><span class="chip ${resolved ? 'green' : 'blue'}">${resolved ? 'Resolved' : 'In progress'}</span><span class="small text-muted">TV · Room 214</span></div>
+    <ul class="tl" style="margin-bottom:.8rem">
+     <li><time>21:14</time>Request received</li><li><time>21:16</time>Carlos (IT) is on it</li>${resolved ? '<li><time>21:41</time>Fixed: TV network reset</li>' : ''}
+    </ul>
+    <div class="msg mine"><div class="who">You · 21:14</div>Screen says "No signal" on every channel.</div>
+    <div class="msg"><div class="who">Carlos, IT · 21:16</div>Hello Ana, a technician is on the way to room 214.</div>`;
+  if (resolved && !rate) body += cmp('a-confirm', 'Confirm or reopen', 1, `<div class="surface" style="padding:.7rem;text-align:center"><b>Is it working now?</b>
+     <div class="row" style="margin-top:.5rem;flex-wrap:nowrap"><button class="btn" style="flex:1" data-go="a-rate">Yes, it works</button><button class="btn ghost" style="flex:1;width:auto">Still a problem</button></div></div>`);
+  else if (rate) body += cmp('a-rate', 'Rating form', 1, `<div class="surface" style="padding:.7rem;text-align:center"><b>How did we do?</b>
+     <div class="stars" style="margin:.4rem 0"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span></div>
+     <textarea class="inp" style="min-height:2.6rem" placeholder="Comment (optional)">Fixed in 20 minutes, thank you!</textarea>
+     <button class="btn" style="margin-top:.5rem">Send rating</button></div>`);
+  else body += `<div class="row" style="flex-wrap:nowrap;margin-top:.4rem"><input class="inp" placeholder="Write a reply"><button class="btn sm" style="width:auto">Send</button></div>`;
+  return phone('demohotels.vdesk.app/t/7e2c…', 'Demo Hotel San José', 'Your IT request', body);
+};
+['a-confirm', 'a-rate'].forEach(k => R[k] = R['a-track']);
+
+/* ---- B: sign-in ---- */
+R['b-signin'] = v => {
+  const forgot = v === 'b-forgot', two = v === 'b-2fa';
+  let inner;
+  if (forgot) inner = cmp('b-forgot', 'Forgot password', 1, `<h2>Reset your password</h2><p class="small text-muted">Enter your work email and we'll send a reset link. It works for 30 minutes.</p>
+     ${fld('Email', inp('carlos.mora@demohotels.com'))}<button class="btn" style="width:100%;justify-content:center">Send reset link</button>
+     <p class="small" style="text-align:center;margin:.8rem 0 0"><a data-go="b-signin">Back to sign in</a></p>`);
+  else if (two) inner = cmp('b-2fa', 'Two-step verification', 2, `<h2>Two-step verification</h2><p class="small text-muted">Enter the 6-digit code from your authenticator app.</p>
+     <div class="otp"><span>2</span><span>9</span><span>0</span><span>4</span><span>1</span><span></span></div>
+     <label class="small row" style="margin:.4rem 0 .8rem"><span class="chk on"></span> Trust this device for 30 days</label>
+     <button class="btn" style="width:100%;justify-content:center" data-go="b-profile">Verify</button>`);
+  else inner = `<h2>Sign in to VDesk</h2><p class="small text-muted" style="margin-top:-.3rem">Demo Hotel Group · demohotels.vdesk.app</p>
+     ${fld('Username or email', inp('carlos.mora@demohotels.com'))}
+     ${fld('Password', '<input class="inp" type="password" value="password">')}
+     <div class="row" style="justify-content:space-between;margin-bottom:.9rem"><label class="small row"><span class="chk on"></span> Remember me</label>${cmp('b-forgot', 'Forgot password', 1, '<a class="small" data-go="b-forgot">Forgot password?</a>')}</div>
+     <button class="btn" style="width:100%;justify-content:center" data-go="b-2fa">Sign in</button>
+     ${cmp('b-sso', 'Sign in with Microsoft or Google', 3, `<div class="or">or</div><div class="grid g2" style="gap:.5rem"><button class="btn ghost" style="justify-content:center">Microsoft</button><button class="btn ghost" style="justify-content:center">Google</button></div>`)}`;
+  return `<div class="signin"><div class="surface">${inner}</div><p class="small text-muted" style="text-align:center">Guests don't need an account: they use the QR code in their room.</p></div>`;
+};
+['b-forgot', 'b-2fa', 'b-sso'].forEach(k => R[k] = R['b-signin']);
+
+R['b-profile'] = () => head('Account', 'My profile', 'How you appear on tickets and which alerts you receive.', '<button class="btn">Save changes</button>') +
+  `<div class="grid g2"><div class="surface">
+    <div class="row" style="margin-bottom:1rem"><span style="width:56px;height:56px;border-radius:50%;background:var(--vs-color-surface-muted);display:grid;place-items:center;font-weight:700">CM</span><button class="btn ghost sm">Change photo</button></div>
+    ${fld('Display name', inp('Carlos Mora'))}${fld('Job title', inp('IT Technician'))}
+    <div class="grid g2" style="gap:.6rem">${fld('Language', sel(['Español', 'English']))}${fld('Time zone', sel(['America/Costa_Rica']))}</div>
+    ${fld('Password', '<button class="btn ghost sm">Change password</button>', 'Last changed 12 days ago')}
+   </div><div class="surface"><h2>Alerts I receive</h2>
+    ${table(['Event', 'In app', 'Email', 'SMS'], [['New ticket assigned to me', '<span class="chk on"></span>', '<span class="chk on"></span>', '<span class="chk"></span>'], ['Requester replied', '<span class="chk on"></span>', '<span class="chk"></span>', '<span class="chk"></span>'], ['Time target at risk', '<span class="chk on"></span>', '<span class="chk on"></span>', '<span class="chk on"></span>'], ['Colleague asked for help', '<span class="chk on"></span>', '<span class="chk on"></span>', '<span class="chk"></span>']])}
+    <p class="small text-muted">SMS alerts need an SMS connection (Phase 2).</p></div></div>`;
+
+/* ---- C: IT workspace ---- */
+const QROWS = [
+  ['<b>SJO-27-000123</b><div class="small text-muted">TV shows "No signal"</div>', 'Room 214', '<span class="chip red">High</span>', 'In progress', 'Ana López <span class="chip">Guest</span>', timer('1h 52m left', 'ok')],
+  ['<b>SJO-27-000127</b><div class="small text-muted">POS terminal offline, bar</div>', 'Bar', '<span class="chip red">High</span>', 'Assigned', 'Luis Pérez <span class="chip">Staff</span>', timer('12m left', 'risk')],
+  ['<b>SJO-27-000119</b><div class="small text-muted">Printer jammed, front office</div>', 'Front office', '<span class="chip">Medium</span>', 'Waiting on requester', 'María Rojas <span class="chip">Staff</span>', timer('paused', 'ok')],
+  ['<b>SJO-27-000115</b><div class="small text-muted">Wi-Fi drops, conference room A</div>', 'Conference A', '<span class="chip amber">Critical</span>', 'In progress', 'Event: Pharma Summit', timer('25m late', 'late')],
+  ['<b>SJO-27-000124</b><div class="small text-muted">Invoice email not received</div>', 'Lobby', '<span class="chip">Medium</span>', 'New', 'Tom Weber <span class="chip">Visitor</span>', timer('3h 10m left', 'ok')],
+];
+R['c-queue'] = v => {
+  const team = v === 'c-teamq';
+  return head('IT workspace', team ? 'Team queue · San José Network' : 'My queue', team ? 'Tickets waiting for any agent in the team. Take one to make it yours.' : 'Tickets assigned to you, most urgent first.', '<button class="btn" data-go="c-new">New ticket</button>') +
+  `<div class="tiles">${tile('Open', '7', '2 new today')}${tile('At risk', '1', 'under 25% time left', 'down')}${tile('Late', '1', 'escalates automatically', 'down')}${tile('Resolved today', '5', '+2 vs yesterday', 'up')}</div>` +
+  cmp('c-teamq', 'Team and branch queues', 1, tabs(['Mine (5)', 'San José Network (3)', 'Branch: San José (11)'], team ? 1 : 0)) +
+  table(['Ticket', 'Where', 'Priority', 'Status', 'Requester', 'Time target'], team ? QROWS.slice(3).map(r => [...r.slice(0, 5), r[5] + ' <button class="btn sm ghost">Take</button>']) : QROWS,
+   { click: 'c-ticket', toolbar: `<input class="search" placeholder="Search number, room, requester…">${sel(['All priorities', 'Critical', 'High'])}`.replace('class="inp"', 'class="search" style="width:auto"') + `<div class="spacer"></div><span class="small text-muted">Timers: <span class="timer ok">on track</span> · <span class="timer risk">at risk</span> · <span class="timer late">late</span></span>` });
+};
+R['c-teamq'] = R['c-queue'];
+
+R['c-ticket'] = v => {
+  let overlay = '';
+  if (v === 'c-colleague') overlay = dlg('Ask a colleague', cmp('c-colleague', 'Ask a colleague', 1, `${fld('Colleague', sel(['Ana Vargas · HQ IT (fixed this TV model before)', 'José Solís · Liberia IT']))}${fld('Message', '<textarea class="inp">Have you seen "No signal" on the UN43 TVs after the last update?</textarea>')}<div class="small text-muted">They join only this ticket and can reply in the conversation.</div>`), '<button class="btn ghost" data-close>Cancel</button><button class="btn">Invite</button>');
+  if (v === 'c-escalate') overlay = dlg('Escalate to HQ', cmp('c-escalate', 'Escalate to HQ', 1, `${fld('Send to', sel(['HQ Level 2', 'Vendor: Samsung service']))}${fld('Reason (required)', '<textarea class="inp">Needs firmware package only HQ can push.</textarea>')}<div class="small text-muted">The full conversation, notes and device history go with the ticket.</div>`), '<button class="btn ghost" data-close>Cancel</button><button class="btn">Escalate</button>');
+  if (v === 'c-resolve') overlay = dlg('Resolve ticket', cmp('c-resolve', 'Resolve form', 1, `${fld('What was done (the guest sees this)', '<textarea class="inp">Reset the TV network settings and updated the firmware.</textarea>')}<div class="grid g2" style="gap:.6rem">${fld('Resolution', sel(['Fixed', 'Workaround', 'Device replaced', 'No fault found']))}${fld('Time spent', inp('25 min'))}</div>${fld('Device worked on (required for TV)', sel(['GH-TV-0214 · Samsung UN43T5300 · Room 214', '+ Register a new device']), 'Not captured when the ticket was raised, so it is recorded now.')}`), '<button class="btn ghost" data-close>Cancel</button><button class="btn">Resolve and ask guest</button>');
+  const conv = cmp('c-conv', 'Conversation panel', 1, `
+    ${tabs(['Reply to requester', 'Internal note'], 0)}
+    <div class="msg"><div class="who"><b>Ana López</b> · Guest · QR · 21:14</div>Screen says "No signal" on every channel. <span class="chip">IMG_2041.jpg</span></div>
+    <div class="msg sys">Assigned to Carlos Mora by rule "SJO network" · 21:14</div>
+    <div class="msg note"><div class="who"><b>Carlos Mora</b> · internal note · 21:15</div>Known firmware issue on the UN43 batch, try the update first.</div>
+    <div class="msg mine"><div class="who"><b>Carlos Mora</b> · reply · 21:16</div>Hello Ana, a technician is on the way to room 214.</div>
+    ${cmp('c-draft', 'Draft reply (AI)', 3, `<div class="msg" style="border-style:dashed"><div class="who">Suggested reply</div>Good news, Ana: the TV is working again. Please check and tell us if anything is still wrong. <div class="row" style="margin-top:.35rem"><button class="btn sm ghost">Use</button><button class="btn sm ghost">Dismiss</button></div></div>`)}
+    <textarea class="inp" placeholder="Write a reply…"></textarea>
+    <div class="row" style="margin-top:.5rem">${cmp('c-canned', 'Ready-made replies', 2, `<select class="search" style="width:auto"><option>Insert ready reply…</option><option>How to join guest Wi-Fi (ES/EN)</option><option>Technician on the way</option></select>`)}<div style="flex:1"></div><button class="btn">Send reply</button></div>`);
+  return head('IT workspace › My queue', 'SJO-27-000123 · TV shows "No signal"', 'Room 214 · Tower B · raised by the guest via QR code',
+    `<button class="btn ghost" data-go="c-colleague">Ask a colleague</button><button class="btn ghost" data-go="c-escalate">Escalate to HQ</button><button class="btn" data-go="c-resolve">Resolve</button>`) +
+  `<div class="grid g-side"><div>${conv}</div><div class="grid" style="gap:1rem;align-content:start">
+    <vs-card><div class="card"><dl class="kv"><dt>Status</dt><dd><span class="chip blue">In progress</span></dd><dt>Priority</dt><dd><span class="chip red">High</span> <a class="small">change</a></dd><dt>Time target</dt><dd>${timer('fix in 1h 52m', 'ok')}</dd><dt>Category</dt><dd>Room entertainment › TV</dd><dt>Requester</dt><dd>Ana López · Guest · room 214<br><span class="small text-muted">+506 ****1122 · English</span></dd><dt>Assigned</dt><dd>Carlos Mora · SJO Network</dd><dt>Device</dt><dd class="text-muted">not recorded yet</dd></dl></div></vs-card>
+    ${cmp('c-similar', 'Similar solved tickets (AI)', 2, `<vs-card><div class="card"><h3>Similar solved tickets</h3>
+      <div class="small" style="margin-bottom:.45rem"><a>LIB-27-000048</a> · UN43 no signal, firmware update fixed it <span class="chip green">92%</span></div>
+      <div class="small" style="margin-bottom:.45rem"><a>SJO-26-004410</a> · HDMI board replaced <span class="chip">71%</span></div>
+      <div class="small"><a>KB: Resetting Samsung hotel TVs</a></div></div></vs-card>`)}
+    ${cmp('c-history', 'History timeline', 1, `<vs-card><div class="card"><h3>History</h3><ul class="tl">
+      <li><time>21:14</time>Created by Ana López (QR, room 214)</li><li><time>21:14</time>Priority High (category minimum)</li><li><time>21:14</time>Assigned to Carlos Mora (rule SJO network)</li><li><time>21:15</time>Internal note by Carlos</li><li><time>21:16</time>First reply: target met (2 min)</li></ul></div></vs-card>`)}
+  </div></div>${overlay}`;
+};
+['c-conv', 'c-colleague', 'c-escalate', 'c-resolve', 'c-history', 'c-similar', 'c-canned', 'c-draft'].forEach(k => R[k] = R['c-ticket']);
+
+R['c-new'] = () => head('IT workspace', 'New ticket on behalf', 'For a guest at the desk, a phone call, or a colleague. The person you choose stays the requester and gets the updates.', '<button class="btn ghost">Cancel</button><button class="btn" data-go="c-ticket">Create ticket</button>') +
+  `<div class="grid g2"><div class="surface"><h2>1 · Who has the problem?</h2>
+    ${fld('Find requester', '<input class="inp" value="Tom">', 'Search by name, phone, email or room')}
+    <div class="msg" style="display:flex;justify-content:space-between;align-items:center"><div><b>Tom Weber</b> <span class="chip">Visitor</span><div class="small text-muted">+49 151 ****345 · English</div></div><span class="chip green">Selected</span></div>
+    <a class="small">+ Add a new person</a>
+    <div class="grid g2" style="gap:.6rem;margin-top:.8rem">${fld('Requester type', sel(['Visitor (no room)', 'Room guest', 'Checked-out guest', 'Staff']))}${fld('Send updates by', sel(['Email', 'SMS (P2)', 'WhatsApp (P2)']))}</div>
+   </div><div class="surface"><h2>2 · What and where?</h2>
+    <div class="grid g2" style="gap:.6rem">${fld('Branch', sel(['San José']))}${fld('Location', sel(['Lobby', 'Room …', 'Restaurant', 'Bar']))}</div>
+    ${fld('Category', sel(['Email › Invoice / documents', 'Network › Wi-Fi', 'Room entertainment › TV']))}
+    ${fld('Description', '<textarea class="inp">Guest checking out says the invoice email never arrived.</textarea>')}
+    <div class="grid g2" style="gap:.6rem">${fld('Anyone else affected?', sel(['Only this person', 'A few people', 'Many people']))}${fld('Can they keep going?', sel(['Can wait', 'Slowing them down', 'Blocking']))}</div>
+    <div class="small text-muted">Priority will be <b>Medium</b>. Logged by you: María Rojas, Front desk.</div></div></div>`;
+
+R['c-requesters'] = () => head('IT workspace', 'Requesters', 'Everyone who has asked for help. Phone and email are masked unless your role allows full view.') +
+  table(['Name', 'Type', 'Contact', 'Branch', 'Tickets', 'Last activity'], [
+    ['<b>Ana López</b>', '<span class="chip">Room guest</span>', '+506 ****1122', 'San José', '2', 'today'],
+    ['<b>Tom Weber</b>', '<span class="chip">Visitor</span>', 't***@mail.de', 'San José', '1', 'today'],
+    ['<b>María Rojas</b>', '<span class="chip">Staff</span>', 'm***@demohotels.com', 'San José', '14', 'yesterday'],
+    ['<b>Guest #8790</b>', '<span class="chip">Checked-out guest</span>', '<span class="text-muted">removed (privacy)</span>', 'Liberia', '1', '45 days ago']],
+   { toolbar: '<input class="search" placeholder="Search name, phone, room…"><select class="search" style="width:auto"><option>All types</option></select>' });
+
+R['c-devices'] = v => head('IT workspace', 'Devices', 'Every TV, access point, POS terminal, PC and printer, with its ticket history.', `<button class="btn ghost" data-go="c-qr">Print QR labels</button><button class="btn">Add device</button>`) +
+  `<div class="grid g-side"><div>${table(['Tag', 'Type', 'Location', 'Brand / model', 'Status', 'Tickets 90 days'], [
+    ['<b>GH-TV-0214</b>', 'Smart TV', 'Room 214', 'Samsung UN43T5300', '<span class="chip green">In use</span>', '3'],
+    ['<b>GH-POS-03</b>', 'POS terminal', 'Bar', 'Ingenico Move/5000', '<span class="chip amber">In repair</span>', '5'],
+    ['<b>GH-AP-B2</b>', 'Access point', 'Tower B · Floor 2', 'Ubiquiti U6-Pro', '<span class="chip green">In use</span>', '1'],
+    ['<span class="text-muted">no tag</span>', 'Printer', 'Front office', 'HP M404', '<span class="chip green">In use</span>', '2']],
+    { toolbar: '<input class="search" placeholder="Search tag, serial, room…"><select class="search" style="width:auto"><option>All types</option></select>' })}</div>
+   <div>${cmp('c-qr', 'QR labels for devices', 2, `<vs-card><div class="card"><h3>QR label preview</h3>
+     <div style="display:flex;gap:.8rem;align-items:center;border:1px dashed #c6ccda;border-radius:6px;padding:.6rem">
+      <svg width="64" height="64" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="#fff"/><path d="M0 0h3v3H0zM4 0h3v3H4zM0 4h3v3H0zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z" fill="#16203a"/><path d="M1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1z" fill="#fff"/><path d="M4 4h1v1H4zM6 4h1v2H6zM4 6h2v1H4zM5 5h1v1H5z" fill="#16203a"/></svg>
+      <div class="small"><b>GH-TV-0214</b><br>Problem with this TV?<br>Scan for IT help</div></div>
+     <div class="row" style="margin-top:.6rem">${sel(['Selected: 1 device', 'All devices in Tower B'])}<button class="btn sm">Print</button></div></div></vs-card>`)}</div></div>`;
+R['c-qr'] = R['c-devices'];
+
+R['c-kb'] = () => head('IT workspace', 'Knowledge base', 'How-to articles. Public ones also appear as self-help on the guest page.', '<button class="btn">New article</button>') +
+  `<div class="grid g-side"><div>${table(['Article', 'Category', 'Audience', 'Status', 'Helpful'], [
+    ['<b>Connecting to the guest Wi-Fi</b>', 'Network › Wi-Fi', 'Public', '<span class="chip green">Published</span>', '41 · 3'],
+    ['<b>Resetting Samsung hotel TVs</b>', 'Room entertainment › TV', 'Internal', '<span class="chip green">Published</span>', '12 · 0'],
+    ['<b>POS terminal does not print</b>', 'Operations › POS', 'Internal', '<span class="chip amber">In review</span>', '–']],
+   { toolbar: '<input class="search" placeholder="Search articles…">' })}</div>
+   <vs-card><div class="card"><h3>Created from a fix</h3><p class="small text-muted">When resolving, agents can tick "Suggest as article". The fix note becomes a draft here for an IT lead to review.</p><div class="small"><b>Draft from SJO-27-000123</b><br>UN43 TVs: "No signal" after update</div></div></vs-card></div>`;
+
+R['c-outage'] = () => head('IT workspace', 'Outage notices', 'Announce a known problem so people see it before reporting it again.', '<button class="btn">Announce outage</button>') +
+  `<div class="grid g2"><div class="surface"><h2>Active</h2>
+    <div class="msg note"><div class="who"><b>Wi-Fi down in Tower B</b> · San José · since 13:05</div>Our provider is fixing a fault. Expected back by 15:00.<div class="row small" style="margin-top:.4rem"><span class="chip">7 tickets linked</span><a>Edit</a><a>End and notify everyone</a></div></div>
+   </div><div class="surface"><h2>What guests see</h2>
+    ${phone('demohotels.vdesk.app/h/…', 'Demo Hotel San José', 'IT help · Tower B', '<div class="surface" style="background:#fffaf0;border-color:#f0dcb4;font-size:.8rem;padding:.6rem"><b>Known problem:</b> Wi-Fi is down in Tower B. Expected back by 15:00. No need to report it.</div><div style="height:.6rem"></div><div class="pick"><button>' + IC.wifi + 'Wi-Fi</button><button>' + IC.tv + 'TV</button><button>' + IC.dots + 'Other</button></div>').replace('min-height: 640px', '').replace('class="phone"', 'class="phone" style="min-height:340px;margin:0 auto"')}
+   </div></div>`;
+
+R['c-maint'] = () => head('IT workspace', 'Planned maintenance', 'Repeating checks that create tickets automatically.', '<button class="btn">New plan</button>') +
+  table(['Plan', 'Branch', 'Repeats', 'Creates', 'Next run', 'Team', 'Active'], [
+    ['<b>Monthly POS printer check</b>', 'San José', 'First Monday, 08:00', 'One ticket per POS device', 'Mon 1 Feb', 'Branch IT', '<span class="toggle on"></span>'],
+    ['<b>Weekly backup test</b>', 'HQ', 'Fridays, 16:00', 'One ticket', 'Fri 22 Jan', 'HQ Level 2', '<span class="toggle on"></span>'],
+    ['<b>Quarterly AP firmware</b>', 'All', 'Every 3 months', 'One ticket per access point', '1 Apr', 'Network', '<span class="toggle"></span>']]);
+
+/* ---- D: management ---- */
+R['d-dash'] = v => {
+  if (v === 'd-wall') return head('Management › Dashboard', 'TV wallboard mode', 'Full-screen view for the IT office TV. Refreshes every minute.', '<button class="btn ghost" data-go="d-dash">Exit wallboard</button>') +
+    cmp('d-wall', 'TV wallboard mode', 2, `<div class="wall"><div class="row" style="justify-content:space-between;margin-bottom:.8rem"><b style="font-size:1.1rem">IT · San José</b><span style="color:#aab2c8">Tue 19 Jan · 21:32</span></div>
+     <div class="big"><div><span>Open</span><b>11</b></div><div><span>At risk</span><b style="color:#f5a524">2</b></div><div><span>Late</span><b style="color:#ff8a7a">1</b></div><div><span>On time this week</span><b>94%</b></div></div>
+     <table><tr><td>SJO-27-000115</td><td>Wi-Fi drops, conference A</td><td>Critical</td><td style="color:#ff8a7a">25m late</td></tr><tr><td>SJO-27-000127</td><td>POS offline, bar</td><td>High</td><td style="color:#f5a524">12m left</td></tr><tr><td>SJO-27-000123</td><td>TV no signal, room 214</td><td>High</td><td>1h 52m left</td></tr></table></div>`);
+  const widgets = v === 'd-widgets';
+  return head('Management', 'Dashboard', 'Live figures. Click any number to see the tickets behind it.', `${sel(['All branches', 'San José', 'Liberia', 'Panamá'])}`.replace('class="inp"', 'class="search" style="width:auto"') + `<select class="search" style="width:auto"><option>Last 30 days</option></select><button class="btn ghost" data-go="d-widgets">Arrange widgets</button><button class="btn ghost" data-go="d-wall">Wallboard</button>`) +
+  `<div class="tiles">${tile('Open tickets', '128', '+12 vs last week', 'down')}${tile('Overdue', '9', '−4 vs last week', 'up')}${tile('On time', '94%', 'target 95%')}${tile('First reply', '14 min', '−3 min', 'up')}${tile('Avg. rating', '4.6 / 5', '312 ratings')}</div>
+   <div class="grid g2">
+    <vs-card><div class="card"><h3>Tickets opened vs closed</h3><svg viewBox="0 0 400 150" width="100%" height="150"><g stroke="#eceef4">${[30, 65, 100, 135].map(y => `<line x1="0" x2="400" y1="${y}" y2="${y}"/>`).join('')}</g><polyline fill="none" stroke="#16203a" stroke-width="2" points="0,70 30,80 60,55 90,45 120,60 150,85 180,100 210,62 240,50 270,40 300,55 330,75 360,90 400,62"/><polyline fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 4" points="0,75 30,77 60,66 90,52 120,50 150,82 180,95 210,70 240,55 270,48 300,50 330,70 360,86 400,74"/></svg><div class="small text-muted">— opened &nbsp; - - closed</div></div></vs-card>
+    <vs-card><div class="card"><h3>By problem type</h3>${[['Wi-Fi', 34], ['Room TV', 21], ['POS', 14], ['PC / printer', 12], ['Accounts', 10], ['Other', 9]].map(([n, v]) => `<div class="row small" style="flex-wrap:nowrap;margin-bottom:.35rem"><span style="width:6.5rem">${n}</span><div class="bar" style="flex:1"><i style="width:${v * 2.5}%"></i></div><span style="width:2.2rem;text-align:right">${v}%</span></div>`).join('')}</div></vs-card>
+    <vs-card><div class="card"><h3>Overdue by branch</h3>${table(['Branch', 'Open', 'At risk', 'Late'], [['San José (HQ)', '36', '4', '2'], ['Liberia', '26', '3', '1'], ['Tamarindo', '26', '5', '<b style="color:#c0392b">3</b>'], ['Panamá', '29', '2', '1']])}</div></vs-card>
+    ${widgets ? cmp('d-widgets', 'Arrange my widgets', 2, `<vs-card><div class="card"><h3>Arrange my widgets</h3><p class="small text-muted">Drag to reorder. Your layout is saved for you only.</p>${['KPI cards', 'Opened vs closed', 'By problem type', 'Overdue by branch', 'Busy hours (heat map)', 'Agent workload', 'Device failures'].map((w, i) => `<div class="msg row" style="padding:.4rem .6rem;margin-bottom:.35rem"><span class="text-muted">⋮⋮</span> ${w}<span style="margin-left:auto" class="toggle ${i < 4 ? 'on' : ''}"></span></div>`).join('')}</div></vs-card>`) :
+     `<vs-card><div class="card"><h3>Agent workload</h3>${table(['Agent', 'Open', 'Resolved today', 'Rating'], [['Carlos Mora', '5', '3', '4.8'], ['José Solís', '7', '2', '4.5'], ['Ana Vargas (HQ)', '4', '4', '4.9']])}</div></vs-card>`}
+   </div>`;
+};
+['d-widgets', 'd-wall'].forEach(k => R[k] = R['d-dash']);
+
+R['d-reports'] = v => {
+  const sch = v === 'd-sched';
+  return head('Management', 'Reports', 'Pick a report, set the filters, view or export.', '<button class="btn ghost">Export PDF</button><button class="btn ghost">Export Excel</button>' + `<button class="btn" data-go="d-sched">Schedule…</button>`) +
+  `<div class="grid g-side"><div><div class="surface" style="margin-bottom:1rem"><div class="grid g3" style="gap:.6rem">${fld('Report', sel(['Time targets met', 'Tickets by branch and status', 'Agent workload and speed', 'Problem types', 'Guest and staff satisfaction']))}${fld('Period', sel(['1 Jan – 31 Jan 2027']))}${fld('Branch', sel(['All branches']))}</div></div>
+   ${table(['Branch', 'Priority', 'Tickets', 'First reply met', 'Fix met', 'On time'], [['San José', 'Critical', '9', '9', '8', '<span class="chip green">89%</span>'], ['San José', 'High', '64', '62', '60', '<span class="chip green">94%</span>'], ['Liberia', 'High', '41', '40', '36', '<span class="chip amber">88%</span>'], ['Tamarindo', 'High', '38', '33', '30', '<span class="chip red">79%</span>'], ['<b>All</b>', '', '<b>412</b>', '<b>398</b>', '<b>386</b>', '<b>94%</b>']])}</div>
+   <div>${cmp('d-sched', 'Scheduled reports', 2, `<vs-card><div class="card"><h3>${sch ? 'Schedule this report' : 'Scheduled reports'}</h3>
+     ${sch ? `${fld('Send', sel(['Every Monday at 07:00', 'Every day at 06:30', 'First day of the month']))}${fld('Format', sel(['PDF', 'Excel']))}${fld('To', inp('gm@demohotels.com, it.manager@demohotels.com'))}<button class="btn sm">Save schedule</button>` :
+     `<div class="small"><b>Time targets met</b> · Mondays 07:00 · PDF<br><span class="text-muted">to General Manager, IT manager</span></div><hr style="border:0;border-top:1px solid #dce0ea"><div class="small"><b>Satisfaction</b> · 1st of month · Excel</div>`}</div></vs-card>`)}</div></div>`;
+};
+R['d-sched'] = R['d-reports'];
+
+/* ---- E: settings ---- */
+const setHead = (t, s, a = '<button class="btn">Save</button>') => head('Settings', t, s, a);
+R['e-company'] = () => setHead('Company profile and look', 'How VDesk looks for your staff and guests.') +
+  `<div class="grid g2"><div class="surface">${fld('Company name', inp('Demo Hotel Group'))}${fld('Web address', '<input class="inp" value="demohotels.vdesk.app" disabled>', 'Your own address (e.g. help.yourhotel.com) can be added later')}
+   <div class="grid g2" style="gap:.6rem">${fld('Default language', sel(['Español', 'English']))}${fld('Time zone (head office)', sel(['America/Costa_Rica']))}</div></div>
+   <div class="surface">${fld('Logo', '<div class="empty-ph">Drop logo here (PNG or SVG)</div>')}${fld('Main colour', '<div class="row"><span class="swatch" style="background:#0b4f6c"></span><input class="inp" value="#0B4F6C" style="width:8rem"></div>', 'Used on buttons and the guest page header')}</div></div>`;
+
+R['e-branches'] = v => setHead('Branches', 'Each hotel or office with its own time zone, language, hours and holidays.', '<button class="btn">Add branch</button>') +
+  `<div class="grid g-side"><div>${table(['Code', 'Branch', 'Country', 'Time zone', 'Language', 'HQ'], [['SJO', '<b>Demo Hotel San José</b>', 'Costa Rica', 'America/Costa_Rica', 'es', '<span class="chip ink">HQ</span>'], ['LIB', '<b>Demo Hotel Liberia</b>', 'Costa Rica', 'America/Costa_Rica', 'es', ''], ['TAM', '<b>Demo Hotel Tamarindo</b>', 'Costa Rica', 'America/Costa_Rica', 'es', ''], ['PTY', '<b>Demo Hotel Panamá</b>', 'Panamá', 'America/Panama', 'es', '']])}</div>
+   <div>${cmp('e-hours', 'Working hours and holidays', 1, `<vs-card><div class="card"><h3>San José · working hours</h3>${table(['Day', 'Hours'], [['Mon – Fri', '08:00 – 17:00'], ['Saturday', '08:00 – 12:00'], ['Sunday', 'closed']])}<h3 style="margin-top:.8rem">Holidays</h3><div class="small">11 Apr · Juan Santamaría<br>1 May · Labour day<br>25 Jul · Guanacaste annexation</div><p class="small text-muted">Guest tickets use a 24/7 calendar, so they keep counting at night.</p></div></vs-card>`)}</div></div>`;
+R['e-hours'] = R['e-branches'];
+
+R['e-locations'] = v => setHead('Locations', 'Places inside each branch. QR codes point to a location.', '<button class="btn ghost" data-go="e-qrprint">Print QR codes</button><button class="btn">Add location</button>') +
+  `<div class="grid g-side"><div class="surface"><div class="row" style="margin-bottom:.6rem">${sel(['San José'])}</div>
+   <div class="small" style="line-height:2">
+    ▾ <b>Tower B</b> <span class="chip">Building</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;▾ Floor 2 <span class="chip">Floor</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Room 213 · Room 214 · Room 215 · <a>+ 22 more</a><br>
+    ▾ <b>Restaurant</b> <span class="chip">Restaurant</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;Table 1 … Table 24<br>
+    ▸ <b>Bar</b> · ▸ <b>Pool</b> · ▸ <b>Lobby</b> · ▸ <b>Conference rooms</b> · ▸ <b>Back office</b></div></div>
+   <div>${cmp('e-qrprint', 'QR code printing', 1, `<vs-card><div class="card"><h3>Print QR stickers</h3>${fld('Locations', sel(['Tower B · Floor 2 (25 rooms)', 'Restaurant tables (24)']))}${fld('Sticker size', sel(['5 × 5 cm, 12 per A4 page', '8 × 8 cm, 6 per page']))}${fld('Text under the code', inp('IT problem? Scan for help · ¿Problema? Escanee'))}<button class="btn sm">Create PDF</button></div></vs-card>`)}</div></div>`;
+R['e-qrprint'] = R['e-locations'];
+
+R['e-users'] = () => setHead('Users', 'People who sign in. Guests are not users.', '<button class="btn">Invite user</button>') +
+  table(['Name', 'Email', 'Branch', 'Roles', 'Teams', 'Status'], [
+   ['<b>Carlos Mora</b>', 'carlos.mora@demohotels.com', 'San José', 'IT agent', 'SJO Network', '<span class="chip green">Active</span>'],
+   ['<b>Ana Vargas</b>', 'ana.vargas@demohotels.com', 'HQ', 'HQ IT manager', 'HQ Level 2', '<span class="chip green">Active</span>'],
+   ['<b>María Rojas</b>', 'maria.rojas@demohotels.com', 'San José', 'Front desk', '–', '<span class="chip green">Active</span>'],
+   ['<b>Pedro Castro</b>', 'pedro.castro@demohotels.com', 'Liberia', 'Branch IT lead', 'Liberia IT', '<span class="chip amber">Invited</span>']],
+  { toolbar: '<input class="search" placeholder="Search users…"><select class="search" style="width:auto"><option>All branches</option></select>' });
+
+R['e-roles'] = () => {
+  const roles = ['Admin', 'HQ IT mgr', 'Branch lead', 'IT agent', 'Front desk', 'Viewer'];
+  const perms = [['See branch tickets', 'YYYY.Y'], ['Log ticket on behalf', 'YYYYY.'], ['Reply and add notes', 'YYYY..'], ['Assign and reassign', 'YYY...'], ['Escalate', 'YYYY..'], ['Resolve', 'YYYY..'], ['Change priority', 'YYY...'], ['See full phone/email', 'YYYYY.'], ['Reports, all branches', 'YY...Y'], ['Settings', 'YY....'], ['Roles and permissions', 'Y.....']];
+  return setHead('Roles and permissions', 'Tick what each role may do. Ready roles can be renamed and adjusted.', '<button class="btn ghost">New role</button><button class="btn">Save</button>') +
+   table(['Permission', ...roles], perms.map(([p, s]) => [p, ...s.split('').map(c => `<span class="chk ${c === 'Y' ? 'on' : ''}"></span>`)]));
+};
+
+R['e-teams'] = () => setHead('Teams and skills', 'Teams receive tickets; skills help send the right ticket to the right person.', '<button class="btn">New team</button>') +
+  `<div class="grid g2">${table(['Team', 'Branch', 'Members', 'Lead', 'Escalation team'], [['<b>SJO Network</b>', 'San José', '3', 'Carlos Mora', ''], ['<b>Branch IT Liberia</b>', 'Liberia', '2', 'Pedro Castro', ''], ['<b>HQ Level 2</b>', 'All', '2', 'Ana Vargas', '<span class="chip ink">Yes</span>']])}
+   <div class="surface"><h2>Skills</h2><div class="row"><span class="chip blue">Wi-Fi</span><span class="chip blue">POS</span><span class="chip blue">TV</span><span class="chip blue">Printers</span><span class="chip blue">Accounts</span><a class="small">+ add</a></div>
+   <h3 style="margin-top:1rem">Carlos Mora</h3><div class="small">Wi-Fi <b>Expert</b> · TV <b>Good</b> · POS <b>Basic</b></div></div></div>`;
+
+R['e-categories'] = v => setHead('Categories', 'Problem types in up to four levels. Each can ask its own questions.', '<button class="btn">Add category</button>') +
+  `<div class="grid g-side"><div>${table(['Category', 'Shown to guests', 'Minimum priority', 'Device required', 'Default team'], [
+   ['<b>Network</b>', 'Yes', '–', 'No', 'Branch IT'], ['&nbsp;&nbsp;› Wi-Fi', 'Yes', '–', 'No', 'Network'], ['<b>Room entertainment</b>', 'Yes', '–', '', ''], ['&nbsp;&nbsp;› TV', 'Yes', '–', 'Yes', 'Branch IT'], ['<b>Operations</b>', 'No', '', '', ''], ['&nbsp;&nbsp;› POS terminal', 'No', '<span class="chip red">High</span>', 'Yes', 'Branch IT']])}</div>
+   <div>${cmp('e-fields', 'Extra questions per category', 1, `<vs-card><div class="card"><h3>Questions for "POS terminal"</h3>${table(['Question', 'Type', 'Required'], [['Terminal number', 'Text', 'Yes'], ['Outlet', 'List: Restaurant, Bar, Pool bar', 'Yes'], ['Card payments affected?', 'Yes/No', 'No']])}<a class="small">+ Add question</a></div></vs-card>`)}</div></div>`;
+R['e-fields'] = R['e-categories'];
+
+R['e-priorities'] = () => setHead('Priorities and time targets', 'Requesters answer two plain questions; this grid turns the answers into a priority.') +
+  `<div class="grid g2"><div class="surface"><h2>Priority grid</h2>${table(['Affected ↓ / Can they keep going? →', 'Blocking', 'Slowing down', 'Can wait'], [['<b>Many people</b>', '<span class="chip amber">Critical</span>', '<span class="chip red">High</span>', 'Medium'], ['<b>A few people</b>', '<span class="chip red">High</span>', 'Medium', 'Low'], ['<b>Only me</b>', 'Medium', 'Low', 'Low']])}<p class="small text-muted">VIP guests move up one level. Category minimums apply after the grid.</p></div>
+   <div class="surface"><h2>Time targets · policy "Guests 24/7"</h2>${table(['Priority', 'First reply', 'Fixed within', 'Warn at'], [['Critical', '15 min', '4 h', '75%'], ['High', '30 min', '8 h', '75%'], ['Medium', '2 h', '16 h', '75%'], ['Low', '8 h', '40 h', '75%']])}<div class="row small"><span>Other policies:</span><a>Staff office hours</a></div></div></div>`;
+
+R['e-routing'] = () => setHead('Assignment rules', 'Checked top to bottom; the first rule that matches decides who gets the ticket.', '<button class="btn">Add rule</button>') +
+  table(['Order', 'Rule', 'When', 'Send to', 'How', 'Active'], [
+   ['10', '<b>SJO network</b>', 'Branch San José · Network', 'SJO Network', 'In turn (round-robin)', '<span class="toggle on"></span>'],
+   ['20', '<b>POS any branch</b>', 'Operations › POS', 'Branch IT of the ticket', 'Least busy agent', '<span class="toggle on"></span>'],
+   ['30', '<b>Critical at night</b>', 'Priority Critical', 'HQ Level 2', 'By skill', '<span class="toggle"></span>'],
+   ['99', '<b>Fallback</b>', 'anything else', 'Branch IT of the ticket', 'Team queue', '<span class="toggle on"></span>']]) +
+  '<p class="small text-muted">Agents marked Off shift or Away are skipped automatically.</p>';
+
+R['e-statuses'] = () => setHead('Ticket statuses', 'Rename steps or add your own. Each step keeps a fixed meaning so timers stay right.', '<button class="btn">Add status</button>') +
+  table(['Status', 'Meaning', 'Pauses timer', 'Requester sees'], [['New', 'New', '', 'Received'], ['In progress', 'Open', '', 'In progress'], ['Waiting on requester', 'Pending', '<span class="chk on"></span>', 'Waiting for your reply'], ['<b>Waiting for vendor</b> <span class="chip">custom</span>', 'Open', '', 'In progress'], ['Resolved', 'Resolved', '', 'Resolved – please confirm'], ['Closed', 'Closed', '', 'Closed']]);
+
+R['e-templates'] = () => setHead('Message templates', 'What VDesk writes to people, per event and language.') +
+  `<div class="grid g-side"><div class="surface">${tabs(['Email', 'SMS (P2)', 'WhatsApp (P2)', 'In app'], 0)}<div class="row" style="margin-bottom:.6rem">${sel(['Ask requester to confirm the fix', 'Ticket received', 'Agent replied', 'Time target at risk'])}${sel(['English', 'Español'])}</div>
+   ${fld('Subject', inp('Is it fixed? Ticket {{ticket.no}}'))}${fld('Message', '<textarea class="inp" style="min-height:8rem">Hello {{requester.firstName}},\n\nWe resolved your request: {{ticket.resolutionNote}}\n\nIs it working now? {{tracking.link}}\n\nDemo Hotel IT</textarea>')}</div>
+   <vs-card><div class="card"><h3>Placeholders</h3><div class="small" style="line-height:1.9"><code>{{ticket.no}}</code><br><code>{{requester.firstName}}</code><br><code>{{ticket.resolutionNote}}</code><br><code>{{tracking.link}}</code><br><code>{{branch.name}}</code></div></div></vs-card></div>`;
+
+R['e-connections'] = () => setHead('Connections', 'Outside services VDesk can use. You open and pay for them in your own name; VDesk only connects.', '') +
+  `<div class="grid g3">${[['Email (SMTP)', 'Connected · it@demohotels.com', 1, true], ['Microsoft 365 mailbox', 'Read it.sanjose@ to create tickets', 1, true], ['SMS · Twilio', 'Not connected', 2, false], ['WhatsApp Business', 'Not connected', 2, false], ['AI helper', 'Built-in similar tickets', 2, true], ['Booking system (PMS)', 'Phase 3', 3, false], ['API keys and webhooks', 'Phase 3', 3, false]].map(([n, s, p, on]) =>
+   `<vs-card><div class="card"><div class="row" style="justify-content:space-between"><b>${n}</b>${pp(p)}</div><div class="small text-muted" style="margin:.3rem 0 .6rem">${s}</div><button class="btn sm ${on ? 'ghost' : ''}">${on ? 'Settings' : 'Connect'}</button>${on ? ' <button class="btn sm ghost">Test</button>' : ''}</div></vs-card>`).join('')}</div>
+   <p class="small text-muted">Keys are stored encrypted and shown masked (AC••••3f9a).</p>`;
+
+R['e-privacy'] = () => setHead('Privacy and data keeping', 'How long personal details are kept. Tickets and figures stay; names and contacts are removed.') +
+  `<div class="grid g2"><div class="surface">${table(['Data', 'Keep for', 'Then'], [['Room guests', '30 days after check-out', 'Anonymise'], ['Visitors (no room)', '30 days after last activity', 'Anonymise'], ['Staff requesters', 'while employed', '–'], ['Photos and voice notes', '90 days', 'Delete']])}</div>
+   <div class="surface"><h2>Requests from people</h2><div class="small"><b>Erase my data</b> · Tom Weber · received today <span class="chip amber">Open</span><br><span class="text-muted">Contacts with an open dispute can be put on hold.</span></div><div style="margin-top:.6rem"><button class="btn sm">Process request</button></div></div></div>`;
+
+R['e-activity'] = () => setHead('Activity log', 'Who did what, when and from where.', '<button class="btn ghost">Export Excel</button>') +
+  table(['When', 'Who', 'What', 'Record', 'From'], [
+   ['21:41', 'Carlos Mora', 'Resolved ticket; device GH-TV-0214 recorded', 'SJO-27-000123', '10.12.4.33'],
+   ['21:31', 'Carlos Mora', 'Priority Medium → High (reason: VIP guest)', 'SJO-27-000123', '10.12.4.33'],
+   ['21:20', 'María Rojas', 'Logged ticket on behalf of Tom Weber', 'SJO-27-000124', '10.12.2.18'],
+   ['20:02', 'Ana Vargas', 'Viewed full phone number of a requester', 'Contact #8812', '10.10.1.5'],
+   ['09:15', 'Admin', 'Changed time target High: 10 h → 8 h', 'Policy Guests 24/7', '10.10.1.2']],
+  { toolbar: '<input class="search" placeholder="Search…"><select class="search" style="width:auto"><option>All users</option></select><select class="search" style="width:auto"><option>Today</option></select>' });
+
+/* ---- F: mobile apps ---- */
+const tb = on => `<div class="tabbar">${['Queue', 'Scan', 'Alerts', 'Me'].map(t => `<span class="${t === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+R['f-agent'] = () => `<div class="phone-wrap">
+  ${phone('VDesk Agent', 'My queue', 'Carlos Mora · San José', ['<div class="tkt"><div class="row" style="justify-content:space-between"><b>SJO-27-000115</b>' + timer('25m late', 'late') + '</div><div class="small">Wi-Fi drops · Conference A</div></div>', '<div class="tkt"><div class="row" style="justify-content:space-between"><b>SJO-27-000127</b>' + timer('12m left', 'risk') + '</div><div class="small">POS offline · Bar</div></div>', '<div class="tkt"><div class="row" style="justify-content:space-between"><b>SJO-27-000123</b>' + timer('1h 52m', 'ok') + '</div><div class="small">TV no signal · Room 214</div></div>'].join(''), tb('Queue'))}
+  ${phone('VDesk Agent', 'Scan device', 'Point the camera at a QR label', '<div style="aspect-ratio:1;border-radius:12px;background:#1d2435;display:grid;place-items:center;color:#aab2c8;font-size:.8rem;margin-bottom:.7rem"><div style="width:60%;aspect-ratio:1;border:2px solid #f5a524;border-radius:8px"></div></div><div class="tkt"><b>GH-TV-0214</b><div class="small">Samsung UN43 · Room 214 · 3 tickets in 90 days</div></div><button class="btn">Link to SJO-27-000123</button>', tb('Scan'))}
+  ${phone('VDesk Agent', 'SJO-27-000123', 'TV no signal · Room 214', '<div class="msg"><div class="who">Ana López · 21:14</div>Screen says "No signal".</div><div class="msg note"><div class="who">Note · 21:15</div>Known firmware issue.</div><div class="row" style="flex-wrap:nowrap"><input class="inp" placeholder="Reply…"><button class="btn sm" style="width:auto">Send</button></div><div style="height:.6rem"></div><button class="btn">Resolve</button>', tb('Queue'))}
+ </div>`;
+R['f-self'] = () => `<div class="phone-wrap">
+  ${phone('VDesk', 'Get IT help', 'María Rojas · Front office', '<div class="pick">' + ['wifi', 'tv', 'print', 'key', 'phone', 'dots'].map((k, i) => `<button>${IC[k]}${['Wi-Fi', 'TV', 'Printer', 'Key card', 'Phone', 'Other'][i]}</button>`).join('') + '</div><div style="height:.8rem"></div><button class="btn">Report a problem</button>', '<div class="tabbar"><span class="on">Help</span><span>My tickets</span><span>Me</span></div>')}
+  ${phone('VDesk', 'My tickets', '2 open', '<div class="tkt"><b>SJO-27-000119</b> <span class="chip amber">Waiting for you</span><div class="small">Printer jammed · reply needed</div></div><div class="tkt"><b>SJO-27-000102</b> <span class="chip green">Resolved</span><div class="small">Email password reset · rate it</div></div>', '<div class="tabbar"><span>Help</span><span class="on">My tickets</span><span>Me</span></div>')}
+ </div>`;
+
+/* ---- G: platform ---- */
+R['g-companies'] = () => head('Viramol console', 'Company accounts', 'Every customer company on VDesk. Only Viramol staff see this console.', '<button class="btn">New company</button>') +
+  `<div class="tiles">${tile('Companies', '3', '1 on trial')}${tile('Branches billed', '9', '')}${tile('Tickets this month', '1,240', '+8%', 'up')}</div>` +
+  table(['Company', 'Web address', 'Industry', 'Status', 'Hosting', 'Branches', 'Created'], [
+   ['<b>Demo Hotel Group</b>', 'demohotels.vdesk.app', 'Hotel', '<span class="chip green">Active</span>', 'Shared', '4', 'Dec 2026'],
+   ['<b>Example Software Co.</b>', 'examplesoft.vdesk.app', 'Software company', '<span class="chip amber">Trial · 12 days left</span>', 'Own database', '1', 'Jan 2027'],
+   ['<b>Example Networks</b>', 'examplenet.vdesk.app', 'Network provider', '<span class="chip">Suspended</span>', 'Shared', '4', 'Jan 2027']]) +
+  `<div class="surface" style="margin-top:1rem"><h2>New company · setup steps</h2><div class="row small"><span class="chip green">1 Account</span>→<span class="chip green">2 Web address</span>→<span class="chip blue">3 Starter set (by industry)</span>→<span class="chip">4 First administrator</span>→<span class="chip">5 Invitation sent</span></div></div>`;
+
+R['g-signup'] = () => head('Public website', 'Self sign-up and plans', 'For other companies to start a trial and subscribe online (Phase 3).') +
+  `<div class="grid g3">${[['Essentials', '$149', 'per branch / month', ['Tickets, chat, time targets', 'Dashboards and reports', 'Devices, email']], ['Professional', '$249', 'per branch / month', ['Everything in Essentials', 'AI suggestions, SMS and WhatsApp', 'API, single sign-on']], ['Enterprise', 'Custom', 'talk to us', ['Own database or your servers', 'Self-hosted AI', 'Booking system link']]].map(([n, p, s, f], i) =>
+   `<vs-card><div class="card" style="${i === 1 ? 'border:2px solid #4f46e5' : ''}"><h3>${n}</h3><div style="font-size:1.6rem;font-weight:700">${p}</div><div class="small text-muted">${s}</div><ul class="small" style="padding-left:1.1rem">${f.map(x => `<li>${x}</li>`).join('')}</ul><button class="btn sm ${i === 1 ? '' : 'ghost'}">Start free trial</button></div></vs-card>`).join('')}</div>
+   <div class="surface" style="margin-top:1rem;max-width:34rem"><h2>Start your trial</h2><div class="grid g2" style="gap:.6rem">${fld('Company name', inp(''))}${fld('Industry', sel(['Hotel', 'Software company', 'Network provider', 'Other']))}</div>${fld('Your web address', '<div class="row" style="flex-wrap:nowrap"><input class="inp" value="yourcompany"><span class="small text-muted">.vdesk.app</span></div>')}${fld('Work email', inp(''))}<button class="btn">Create account</button></div>`;
+
+/* ------------------------------------------------------------------ shell rendering */
+let cur = { g: 'A', v: 'a-help' };
+const $ = s => document.querySelector(s);
+
+function render() {
+  const g = G.find(x => x.id === cur.g);
+  const info = IDX[cur.v];
+  FOCUS = info.comp ? info.comp.id : null;
+  // groups
+  $('#groups').innerHTML = G.map(x => `<button class="${x.id === g.id ? 'active' : ''}" data-group="${x.id}"><b>${x.id}</b>${x.short}</button>`).join('');
+  // flow strip
+  $('#flow').innerHTML = `<span class="lbl">Flow · ${g.name}</span>` + g.flow.map((id, i) => `${i ? '<span class="sep">›</span>' : ''}<button class="${id === cur.v ? 'active' : ''}" data-go="${id}">${i + 1}. ${(IDX[id].comp || IDX[id].pg).t}</button>`).join('');
+  // sidebar menu = section 8 rows of this group
+  $('#side-head').textContent = `${g.id} · ${g.side}`;
+  $('#menu').innerHTML = g.pages.map(pg => `<button class="link ${cur.v === pg.id ? 'active' : ''}" data-go="${pg.id}">${pg.t} ${pp(pg.p)}</button>` +
+    pg.comps.map(c => `<button class="link sub ${cur.v === c[0] ? 'active' : ''}" data-go="${c[0]}">${c[1]} ${pp(c[2])}</button>`).join('')).join('');
+  // page
+  const v = info.comp || info.pg;
+  const screen = (R[cur.v] || R[info.pg.id])(cur.v);
+  const comps = info.pg.comps;
+  const idxFlow = g.flow.indexOf(cur.v);
+  const nextId = idxFlow >= 0 && idxFlow < g.flow.length - 1 ? g.flow[idxFlow + 1] : null;
+  const prevId = idxFlow > 0 ? g.flow[idxFlow - 1] : null;
+  const infoHtml = `<aside class="info"><vs-card><div class="card">
+    <div class="small text-muted">${info.comp ? 'Component of ' + info.pg.t : 'Page'}</div>
+    <h2 style="margin:.1rem 0 0">${v.t}</h2>
+    <div class="phase-line">${pp(v.p)} <span>Phase ${v.p}</span> · <span>${info.pg.u}</span></div>
+    <p class="small" style="margin:.2rem 0 .6rem">${v.d}</p>
+    ${comps.length ? `<div class="small" style="font-weight:600">Components on this page</div><ul>${comps.map(c => `<li><a data-go="${c[0]}">${c[1]}</a> ${pp(c[2])}</li>`).join('')}</ul>` : ''}
+    <div class="next">${prevId ? `<button class="btn ghost sm" data-go="${prevId}">‹ Back</button>` : ''}${nextId ? `<button class="btn sm" data-go="${nextId}">Next in flow ›</button>` : ''}${info.comp ? `<button class="btn ghost sm" data-go="${info.pg.id}">Whole page</button>` : ''}</div>
+  </div></vs-card></aside>`;
+  const wrapped = cur.g === 'A' ? `<div class="phone-wrap">${screen}</div>` : screen;
+  $('#page-root').innerHTML = `<div class="app-page layout-split"><div style="position:relative">${wrapped}</div>${infoHtml}</div>`;
+  $('#hdr-ctx').textContent = cur.g === 'G' ? 'Viramol console' : 'Demo Hotel Group';
+  if (location.hash !== `#/${cur.g}/${cur.v}`) history.replaceState(null, '', `#/${cur.g}/${cur.v}`);
+  const f = document.querySelector('.cmp.focus');
+  if (f) f.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+function go(id) { const i = IDX[id]; if (!i) return; cur = { g: i.g.id, v: id }; render(); if (!document.querySelector('.cmp.focus')) window.scrollTo({ top: 0 }); }
+
+document.addEventListener('click', e => {
+  const grp = e.target.closest('[data-group]');
+  if (grp) { const g = G.find(x => x.id === grp.dataset.group); go(g.flow[0]); return; }
+  if (e.target.closest('[data-close]')) { const i = IDX[cur.v]; go(i.pg.id); return; }
+  const t = e.target.closest('[data-go]');
+  if (t) { e.preventDefault(); go(t.dataset.go); }
+});
+$('#lbls').addEventListener('change', e => document.body.classList.toggle('show-labels', e.target.checked));
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea, select')) return;
+  const k = e.key.toUpperCase();
+  if (G.some(g => g.id === k)) go(G.find(g => g.id === k).flow[0]);
+});
+const m = location.hash.match(/^#\/([A-G])\/([a-z0-9-]+)/);
+if (m && IDX[m[2]]) cur = { g: m[1], v: m[2] };
+render();
+</script>
+</body>
+</html>
