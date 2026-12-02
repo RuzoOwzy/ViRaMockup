@@ -217,16 +217,43 @@ button.tile:hover { border-color: #c9ccf3; }
 .journey li::before { content: counter(j); width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 700; font-size: .75rem; }
 .journey li.done { background: var(--vs-color-success-soft); color: #18703f; }
 
-/* phone (guests) */
+/* guest web pages (opened from the QR code) */
 .phone-stage { min-height: calc(100vh - 38px); display: flex; justify-content: center; align-items: flex-start; padding: 2rem 1rem; gap: 2rem; }
-.phone { width: 360px; min-height: 700px; background: #fff; border: 9px solid #2f3442; border-radius: 38px; overflow: hidden; box-shadow: 0 12px 34px rgba(31,39,56,.16); display: flex; flex-direction: column; }
-.phone .sb { display: flex; justify-content: space-between; padding: .4rem 1rem .2rem; font-size: .72rem; color: #4b5468; }
-.phone .url { margin: .1rem .7rem .5rem; padding: .3rem .7rem; border-radius: 999px; background: var(--vs-color-surface-muted); font-size: .72rem; color: var(--vs-color-text-muted); text-align: center; }
-.phone .top { padding: .8rem 1rem; border-bottom: 1px solid var(--vs-color-border); display: flex; align-items: center; gap: .6rem; }
-.phone .top .hl { width: 34px; height: 34px; border-radius: 9px; background: #e8f1f6; color: #24617d; display: grid; place-items: center; font-weight: 800; font-size: .8rem; }
-.phone .top b { display: block; font-size: .95rem; }
-.phone .top span { font-size: .75rem; color: var(--vs-color-text-muted); }
-.phone .pb { padding: 1rem; flex: 1; overflow: auto; font-size: .9rem; }
+.gpage { min-height: calc(100vh - 38px); background: #f6f7fb; display: flex; flex-direction: column; }
+.gpage .top { background: #fff; border-bottom: 1px solid var(--vs-color-border); padding: .8rem 1.25rem .8rem 6rem; display: flex; align-items: center; gap: .7rem; }
+.gpage .top .hl { width: 38px; height: 38px; border-radius: 10px; background: #e8f1f6; color: #24617d; display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
+.gpage .top b { display: block; font-size: 1rem; }
+.gpage .top span { font-size: .78rem; color: var(--vs-color-text-muted); }
+.gpage .top .glang { margin-left: auto; }
+.gpage .pb { width: 100%; max-width: 560px; margin: 1.6rem auto 2rem; background: #fff; border: 1px solid var(--vs-color-border); border-radius: 14px; padding: 1.4rem; font-size: .93rem; box-shadow: var(--vs-shadow); }
+.gpage .gfoot { text-align: center; font-size: .75rem; color: var(--vs-color-text-muted); padding-bottom: 1.5rem; }
+@media (max-width: 600px) { .gpage .pb { margin: 0; border: 0; border-radius: 0; box-shadow: none; } }
+/* camera scan */
+.cam { width: 340px; border-radius: 22px; overflow: hidden; background: #1c2130; box-shadow: 0 12px 34px rgba(31,39,56,.18); }
+.cam .vf { position: relative; height: 380px; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #5d6575 0%, #343a48 60%, #232836 100%); }
+.cam .vf .sticker { width: 210px; padding: .9rem; transform: rotate(-3deg) scale(.96); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.cam .vf .sticker .qr { width: 120px; height: 120px; margin: .5rem auto; }
+.cam .frame { position: absolute; left: 50%; top: 89px; width: 140px; height: 140px; transform: translateX(-50%); pointer-events: none; }
+.cam .frame i { position: absolute; width: 30px; height: 30px; border: 4px solid #fff; transition: border-color .3s; filter: drop-shadow(0 0 2px rgba(0,0,0,.45)); }
+.cam .frame i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.cam .frame i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+.cam .frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+.cam .frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+.cam .frame b { position: absolute; left: 6px; right: 6px; height: 2px; background: #7ee2a8; box-shadow: 0 0 10px #7ee2a8; animation: scanline 1.6s ease-in-out infinite alternate; }
+@keyframes scanline { from { top: 8px; } to { top: 130px; } }
+.cam.found .frame i { border-color: #5fd68f; }
+.cam.found .frame b { display: none; }
+.cam .cbar { padding: .9rem 1rem 1.1rem; color: #e9ecf3; text-align: center; font-size: .85rem; min-height: 118px; }
+.cam .cbar .hint { color: #aeb5c4; }
+.cam .link { display: flex; align-items: center; gap: .6rem; background: #fff; color: var(--vs-color-ink); border-radius: 12px; padding: .55rem .6rem .55rem .8rem; text-align: left; animation: pop .25s ease-out; }
+.cam .link div { flex: 1; min-width: 0; }
+.cam .link small { display: block; color: var(--vs-color-text-muted); font-size: .7rem; }
+.cam .link span { display: block; font-size: .8rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes pop { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.scan-side { width: 300px; align-self: center; }
+.scan-side .sticker { width: 100%; }
+@media (max-width: 760px) { .phone-stage { padding-top: 5.5rem; } .scan-side { display: none; } .cam { width: 100%; max-width: 360px; } }
+@media (prefers-reduced-motion: reduce) { .cam .frame b { animation: none; top: 75px; } }
 .loc { display: flex; align-items: center; gap: .45rem; padding: .5rem .7rem; background: #f6f9fb; border: 1px solid #e2ecf1; border-radius: var(--vs-radius); font-size: .82rem; margin-bottom: .9rem; }
 .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .pick button { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .7rem .2rem; border: 1px solid var(--vs-color-border); border-radius: 12px; background: #fff; font-size: .78rem; }
@@ -239,7 +266,7 @@ button.tile:hover { border-color: #c9ccf3; }
 .stars { display: flex; justify-content: center; gap: .35rem; }
 .stars button { border: 0; background: transparent; font-size: 1.9rem; color: #d5d9e3; padding: 0; line-height: 1; }
 .stars button.on { color: var(--vs-color-accent); }
-.sticker { width: 300px; background: #fff; border: 1px solid var(--vs-color-border); border-radius: 16px; padding: 1.4rem; text-align: center; box-shadow: var(--vs-shadow); }
+.sticker { width: 300px; margin: 0 auto; background: #fff; border: 1px solid var(--vs-color-border); border-radius: 16px; padding: 1.4rem; text-align: center; box-shadow: var(--vs-shadow); }
 .sticker .qr { display: block; width: 150px; height: 150px; margin: .8rem auto; }
 .attach { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; background: var(--vs-color-surface-muted); border-radius: 999px; padding: .15rem .6rem; }
 
@@ -313,17 +340,18 @@ const I = {
   wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/></svg>',
 };
 const LOGO = '<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#eef0ff"/><path d="M22 26 L50 78 L78 26" fill="none" stroke="#f2a93b" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 26 L50 48 L62 26" fill="none" stroke="#5b5fd6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-const QR = '<svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#2b3550" d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z"/><path fill="#fff" d="M1 1h5v5H1zM15 1h5v5h-5zM1 15h5v5H1z"/><path fill="#2b3550" d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2zM8 1h2v2H8zM11 3h2v2h-2zM9 6h3v2H9zM8 9h2v3H8zM12 8h3v2h-3zM16 9h2v2h-2zM19 8h2v3h-2zM10 12h4v2h-4zM15 12h2v3h-2zM18 13h3v2h-3zM8 15h2v3H8zM11 16h3v2h-3zM15 17h2v4h-2zM18 17h3v2h-3zM11 19h3v2h-3zM9 19h1v2H9zM1 9h3v2H1zM4 11h2v2H4z"/></svg>';
+const QR_URL = 'https://ruzoowzy.github.io/ViRaMockup/VDesk';
+const QR = '<svg class="qr" viewBox="-2 -2 37 37" shape-rendering="crispEdges"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path fill="#1f2638" d="M0 0h7v1h-7zM9 0h1v1h-1zM11 0h2v1h-2zM15 0h1v1h-1zM17 0h1v1h-1zM19 0h5v1h-5zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM11 1h1v1h-1zM13 1h2v1h-2zM18 1h1v1h-1zM20 1h1v1h-1zM23 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h2v1h-2zM13 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM22 2h3v1h-3zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM19 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h3v1h-3zM20 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM14 5h2v1h-2zM18 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h4v1h-4zM17 7h2v1h-2zM20 7h1v1h-1zM22 7h3v1h-3zM1 8h3v1h-3zM5 8h2v1h-2zM9 8h1v1h-1zM11 8h3v1h-3zM16 8h4v1h-4zM21 8h1v1h-1zM30 8h2v1h-2zM1 9h1v1h-1zM3 9h1v1h-1zM9 9h3v1h-3zM14 9h2v1h-2zM18 9h3v1h-3zM22 9h2v1h-2zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h2v1h-2zM6 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h3v1h-3zM20 10h5v1h-5zM26 10h4v1h-4zM31 10h2v1h-2zM0 11h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM12 11h2v1h-2zM18 11h3v1h-3zM23 11h2v1h-2zM27 11h1v1h-1zM29 11h1v1h-1zM5 12h2v1h-2zM8 12h2v1h-2zM14 12h1v1h-1zM18 12h1v1h-1zM21 12h3v1h-3zM25 12h1v1h-1zM27 12h3v1h-3zM32 12h1v1h-1zM1 13h2v1h-2zM5 13h1v1h-1zM8 13h2v1h-2zM11 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM20 13h3v1h-3zM24 13h1v1h-1zM26 13h2v1h-2zM30 13h2v1h-2zM2 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h3v1h-3zM15 14h1v1h-1zM17 14h6v1h-6zM24 14h1v1h-1zM26 14h1v1h-1zM29 14h2v1h-2zM2 15h1v1h-1zM7 15h2v1h-2zM10 15h1v1h-1zM12 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM23 15h5v1h-5zM30 15h1v1h-1zM0 16h1v1h-1zM3 16h5v1h-5zM9 16h2v1h-2zM12 16h1v1h-1zM14 16h2v1h-2zM18 16h2v1h-2zM21 16h2v1h-2zM25 16h2v1h-2zM28 16h3v1h-3zM4 17h2v1h-2zM9 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h2v1h-2zM26 17h1v1h-1zM28 17h2v1h-2zM31 17h2v1h-2zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM9 18h3v1h-3zM16 18h2v1h-2zM20 18h1v1h-1zM22 18h1v1h-1zM24 18h5v1h-5zM30 18h2v1h-2zM0 19h1v1h-1zM2 19h2v1h-2zM5 19h1v1h-1zM7 19h3v1h-3zM13 19h1v1h-1zM15 19h2v1h-2zM18 19h1v1h-1zM20 19h1v1h-1zM25 19h2v1h-2zM28 19h1v1h-1zM0 20h1v1h-1zM5 20h5v1h-5zM12 20h4v1h-4zM18 20h1v1h-1zM23 20h1v1h-1zM27 20h4v1h-4zM32 20h1v1h-1zM0 21h4v1h-4zM10 21h2v1h-2zM13 21h1v1h-1zM15 21h2v1h-2zM18 21h3v1h-3zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM2 22h2v1h-2zM5 22h2v1h-2zM9 22h1v1h-1zM16 22h3v1h-3zM23 22h2v1h-2zM26 22h2v1h-2zM30 22h3v1h-3zM1 23h1v1h-1zM3 23h1v1h-1zM10 23h3v1h-3zM14 23h4v1h-4zM23 23h1v1h-1zM25 23h2v1h-2zM29 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h2v1h-2zM5 24h5v1h-5zM18 24h1v1h-1zM24 24h7v1h-7zM32 24h1v1h-1zM8 25h3v1h-3zM13 25h1v1h-1zM15 25h2v1h-2zM19 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM0 26h7v1h-7zM9 26h1v1h-1zM12 26h1v1h-1zM17 26h1v1h-1zM19 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h4v1h-4zM16 27h1v1h-1zM19 27h3v1h-3zM23 27h2v1h-2zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM10 28h1v1h-1zM17 28h1v1h-1zM21 28h8v1h-8zM30 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM13 29h1v1h-1zM16 29h2v1h-2zM20 29h4v1h-4zM27 29h1v1h-1zM29 29h1v1h-1zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM11 30h2v1h-2zM15 30h3v1h-3zM20 30h1v1h-1zM22 30h6v1h-6zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM10 31h3v1h-3zM14 31h1v1h-1zM23 31h3v1h-3zM27 31h2v1h-2zM32 31h1v1h-1zM0 32h7v1h-7zM10 32h5v1h-5zM18 32h2v1h-2zM21 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z"/></svg>';
 
 /* =================================================================== people & reference data */
 const ROLES = {
-  guest:     { name: 'Hotel guest', who: 'Ana López', what: 'Staying in room 214', d: 'Something in the room is not working. Scans the sticker on the TV.', icon: 'bed', ext: true, entry: '#/guest/scan' },
+  guest:     { name: 'Hotel guest', who: 'Sarah Mitchell', what: 'Staying in room 214', d: 'Something in the room is not working. Scans the sticker on the TV.', icon: 'bed', ext: true, entry: '#/guest/scan' },
   visitor:   { name: 'Visitor without a room', who: 'Tom Weber', what: 'Having dinner at the restaurant', d: 'Cannot join the Wi-Fi. Scans the QR on the table.', icon: 'cup', ext: true, entry: '#/visitor/scan' },
-  staff:     { name: 'Hotel staff', who: 'Luis Pérez', what: 'Bar supervisor', d: 'Reports a problem with work equipment and follows it.', icon: 'badge', entry: '#/signin/staff' },
-  frontdesk: { name: 'Front desk', who: 'María Rojas', what: 'Reception', d: 'Logs a problem for a guest standing at the desk or calling.', icon: 'desk', entry: '#/signin/frontdesk' },
-  tech:      { name: 'IT technician', who: 'Carlos Mora', what: 'IT, San José branch', d: 'Receives tickets, talks to the requester and fixes the problem.', icon: 'wrench', entry: '#/signin/tech' },
-  manager:   { name: 'Manager', who: 'Elena Vargas', what: 'Group IT manager, HQ', d: 'Follows every branch with dashboards and reports.', icon: 'chart', entry: '#/signin/manager' },
-  admin:     { name: 'System administrator', who: 'Daniel Soto', what: 'HQ IT', d: 'Sets up branches, rooms, users, categories and rules.', icon: 'gear', entry: '#/signin/admin' },
+  staff:     { name: 'Hotel staff', who: 'Marcus Gardiner', what: 'Beach bar supervisor', d: 'Reports a problem with work equipment and follows it.', icon: 'badge', entry: '#/signin/staff' },
+  frontdesk: { name: 'Front desk', who: 'Keisha Forbes', what: 'Reception', d: 'Logs a problem for a guest standing at the desk or calling.', icon: 'desk', entry: '#/signin/frontdesk' },
+  tech:      { name: 'IT technician', who: 'Andre Missick', what: 'IT, Grace Bay branch', d: 'Receives tickets, talks to the requester and fixes the problem.', icon: 'wrench', entry: '#/signin/tech' },
+  manager:   { name: 'Manager', who: 'Diane Williams', what: 'Head of Infrastructure, head office', d: 'Follows every branch with dashboards and reports.', icon: 'chart', entry: '#/signin/manager' },
+  admin:     { name: 'System administrator', who: 'Ryan Clarke', what: 'IT infrastructure, head office', d: 'Sets up branches, rooms, users, categories and rules.', icon: 'gear', entry: '#/signin/admin' },
 };
 const CATS = [
   { k: 'wifi', n: 'Wi-Fi', full: 'Network › Wi-Fi', icon: 'wifi', tip: 'Choose the network <b>DemoHotel-Guest</b> and enter your room number and surname on the page that opens.' },
@@ -340,7 +368,7 @@ const PRI = { Critical: 'red', High: 'red', Medium: 'amber', Low: '' };
 const TARGET = { Critical: 240, High: 480, Medium: 960, Low: 2400 };
 
 /* =================================================================== store (shared by every person) */
-const KEY = 'vdesk-demo-v1';
+const KEY = 'vdesk-demo-v2';
 const now = () => Date.now();
 const MIN = 60000;
 function seed() {
@@ -349,17 +377,17 @@ function seed() {
   return {
     seq: 128,
     tickets: [
-      { no: 'SJO-27-000127', subject: 'POS terminal offline at the bar', cat: 'pos', loc: 'Bar', pri: 'High', status: 'Assigned', req: 'Luis Pérez', reqType: 'Staff', by: null, ch: 'App', team: 'SJO IT', who: 'Carlos Mora', due: t + 12 * MIN, start: t - 468 * MIN, device: 'GH-POS-03', msgs: [m('Luis Pérez', 'Staff', 'Card machine at the bar shows "No connection". Cash only for now.', 'public', 20)], fresh: false },
-      { no: 'SJO-27-000115', subject: 'Wi-Fi keeps dropping in Conference room A', cat: 'wifi', loc: 'Conference room A', pri: 'Critical', status: 'In progress', req: 'Laura Méndez', reqType: 'Event attendee', by: 'María Rojas', ch: 'Front desk', team: 'SJO IT', who: 'Carlos Mora', due: t - 25 * MIN, start: t - 265 * MIN, msgs: [m('Laura Méndez', 'Event organiser', 'Presenters lose connection every few minutes. 120 people in the room.', 'public', 265), m('Carlos Mora', 'IT', 'Access point in room A restarted; watching it now.', 'public', 90)] },
-      { no: 'SJO-27-000121', subject: 'Key-card encoder not reading cards', cat: 'key', loc: 'Reception', pri: 'High', status: 'New', req: 'María Rojas', reqType: 'Staff', by: null, ch: 'App', team: 'SJO IT', who: null, due: t + 300 * MIN, start: t - 180 * MIN, msgs: [m('María Rojas', 'Staff', 'Encoder at desk 2 says "card error" for every card.', 'public', 180)] },
-      { no: 'SJO-27-000119', subject: 'Printer jammed in the front office', cat: 'print', loc: 'Front office', pri: 'Medium', status: 'Waiting on requester', req: 'María Rojas', reqType: 'Staff', by: null, ch: 'Web', team: 'SJO IT', who: 'Carlos Mora', due: t + 600 * MIN, start: t - 300 * MIN, paused: true, msgs: [m('María Rojas', 'Staff', 'Paper stuck again in the printer behind reception.', 'public', 300), m('Carlos Mora', 'IT', 'Can you open the back cover and tell me if you see paper there?', 'public', 120)] },
-      { no: 'SJO-27-000110', subject: 'Reset email password', cat: 'email', loc: 'Bar office', pri: 'Medium', status: 'Resolved', req: 'Luis Pérez', reqType: 'Staff', by: null, ch: 'App', team: 'SJO IT', who: 'Carlos Mora', due: t + 900 * MIN, start: t - 1500 * MIN, note: 'Password reset; sign in with the temporary password sent by SMS.', msgs: [m('Luis Pérez', 'Staff', 'I cannot sign in to my email.', 'public', 1500), m('Carlos Mora', 'IT', 'Password reset; sign in with the temporary password sent by SMS.', 'public', 1400)] },
+      { no: 'GBY-27-000127', subject: 'POS terminal offline at the bar', cat: 'pos', loc: 'Bar', pri: 'High', status: 'Assigned', req: 'Marcus Gardiner', reqType: 'Staff', by: null, ch: 'App', team: 'GBY IT', who: 'Andre Missick', due: t + 12 * MIN, start: t - 468 * MIN, device: 'GH-POS-03', msgs: [m('Marcus Gardiner', 'Staff', 'Card machine at the bar shows "No connection". Cash only for now.', 'public', 20)], fresh: false },
+      { no: 'GBY-27-000115', subject: 'Wi-Fi keeps dropping in Conference room A', cat: 'wifi', loc: 'Conference room A', pri: 'Critical', status: 'In progress', req: 'Laura Bennett', reqType: 'Event attendee', by: 'Keisha Forbes', ch: 'Front desk', team: 'GBY IT', who: 'Andre Missick', due: t - 25 * MIN, start: t - 265 * MIN, msgs: [m('Laura Bennett', 'Event organiser', 'Presenters lose connection every few minutes. 120 people in the room.', 'public', 265), m('Andre Missick', 'IT', 'Access point in room A restarted; watching it now.', 'public', 90)] },
+      { no: 'GBY-27-000121', subject: 'Key-card encoder not reading cards', cat: 'key', loc: 'Reception', pri: 'High', status: 'New', req: 'Keisha Forbes', reqType: 'Staff', by: null, ch: 'App', team: 'GBY IT', who: null, due: t + 300 * MIN, start: t - 180 * MIN, msgs: [m('Keisha Forbes', 'Staff', 'Encoder at desk 2 says "card error" for every card.', 'public', 180)] },
+      { no: 'GBY-27-000119', subject: 'Printer jammed in the front office', cat: 'print', loc: 'Front office', pri: 'Medium', status: 'Waiting on requester', req: 'Keisha Forbes', reqType: 'Staff', by: null, ch: 'Web', team: 'GBY IT', who: 'Andre Missick', due: t + 600 * MIN, start: t - 300 * MIN, paused: true, msgs: [m('Keisha Forbes', 'Staff', 'Paper stuck again in the printer behind reception.', 'public', 300), m('Andre Missick', 'IT', 'Can you open the back cover and tell me if you see paper there?', 'public', 120)] },
+      { no: 'GBY-27-000110', subject: 'Suspicious email asking to confirm my password', cat: 'email', loc: 'Bar office', pri: 'High', status: 'Resolved', req: 'Marcus Gardiner', reqType: 'Staff', by: null, ch: 'App', team: 'GBY IT', who: 'Andre Missick', due: t + 900 * MIN, start: t - 1500 * MIN, note: 'It was a phishing email. Blocked for all staff and your password changed as a precaution; the new one was sent by SMS.', msgs: [m('Marcus Gardiner', 'Staff', 'Got an email "from IT" asking me to confirm my password. I clicked the link but did not type anything.', 'public', 1500), m('Andre Missick', 'IT', 'It was a phishing email. Blocked for all staff and your password changed as a precaution; the new one was sent by SMS.', 'public', 1400)] },
     ],
     contacts: [
-      { name: 'Ana López', type: 'Room guest', room: '214', phone: '+506 7000 1122' },
+      { name: 'Sarah Mitchell', type: 'Room guest', room: '214', phone: '+1 649 231 1122' },
       { name: 'Peter Novak', type: 'Room guest', room: '108', phone: '+420 602 111 222' },
       { name: 'Tom Weber', type: 'Visitor', room: '', phone: '+49 151 2345 678' },
-      { name: 'Laura Méndez', type: 'Event attendee', room: '', phone: '+506 8811 4455' },
+      { name: 'Laura Bennett', type: 'Event attendee', room: '', phone: '+1 649 946 4455' },
     ],
     devices: [
       { tag: 'GH-TV-0214', type: 'Smart TV', loc: 'Room 214', model: 'Samsung UN43T5300', status: 'In use', hist: ['Installed Mar 2025', 'No signal, firmware update (Nov 2026)'] },
@@ -367,9 +395,9 @@ function seed() {
       { tag: 'GH-AP-CA', type: 'Access point', loc: 'Conference room A', model: 'Ubiquiti U6-Pro', status: 'In use', hist: ['Firmware 6.6 (Aug 2026)'] },
       { tag: 'GH-PR-FO', type: 'Printer', loc: 'Front office', model: 'HP LaserJet M404', status: 'In use', hist: ['Paper jam (twice in Nov 2026)'] },
     ],
-    branches: [['SJO', 'Demo Hotel San José', 'Costa Rica', 'America/Costa_Rica', 'HQ'], ['LIB', 'Demo Hotel Liberia', 'Costa Rica', 'America/Costa_Rica', ''], ['TAM', 'Demo Hotel Tamarindo', 'Costa Rica', 'America/Costa_Rica', ''], ['PTY', 'Demo Hotel Panamá', 'Panamá', 'America/Panama', '']],
-    users: [['Carlos Mora', 'carlos.mora@demohotels.com', 'San José', 'IT technician', 'Active'], ['José Solís', 'jose.solis@demohotels.com', 'Liberia', 'IT technician', 'Active'], ['María Rojas', 'maria.rojas@demohotels.com', 'San José', 'Front desk', 'Active'], ['Luis Pérez', 'luis.perez@demohotels.com', 'San José', 'Staff', 'Active'], ['Elena Vargas', 'elena.vargas@demohotels.com', 'HQ', 'Manager', 'Active']],
-    rules: [[10, 'San José network problems', 'Branch San José · Network', 'SJO IT', 'In turn', true], [20, 'POS terminals, any branch', 'Operations › POS terminal', 'Branch IT', 'Least busy', true], [30, 'Critical at night', 'Priority Critical, 22:00–06:00', 'HQ Level 2', 'By skill', false], [99, 'Everything else', 'Any', 'Branch IT', 'Team queue', true]],
+    branches: [['GBY', 'Demo Resort Grace Bay', 'Turks and Caicos', 'America/Grand_Turk', 'HQ'], ['LWD', 'Demo Villas Leeward', 'Turks and Caicos', 'America/Grand_Turk', ''], ['GDT', 'Demo Inn Grand Turk', 'Turks and Caicos', 'America/Grand_Turk', ''], ['NCA', 'Demo Lodge North Caicos', 'North Caicos', 'America/Grand_Turk', '']],
+    users: [['Andre Missick', 'andre.missick@demohotels.com', 'Grace Bay', 'IT technician', 'Active'], ['Shawn Ewing', 'shawn.ewing@demohotels.com', 'Leeward', 'IT technician', 'Active'], ['Keisha Forbes', 'keisha.forbes@demohotels.com', 'Grace Bay', 'Front desk', 'Active'], ['Marcus Gardiner', 'marcus.gardiner@demohotels.com', 'Grace Bay', 'Staff', 'Active'], ['Diane Williams', 'diane.williams@demohotels.com', 'HQ', 'Manager', 'Active']],
+    rules: [[10, 'Grace Bay network problems', 'Branch Grace Bay · Network', 'GBY IT', 'In turn', true], [20, 'POS terminals, any branch', 'Operations › POS terminal', 'Branch IT', 'Least busy', true], [30, 'Critical at night', 'Priority Critical, 22:00–06:00', 'HQ Level 2', 'By skill', false], [99, 'Everything else', 'Any', 'Branch IT', 'Team queue', true]],
     conns: { smtp: true, m365: true, sms: false, wa: false, ai: true, pms: false },
     setup: { company: true, branches: true, locations: false, users: true, categories: true, targets: false, rules: false, connections: false },
     log: [],
@@ -383,7 +411,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 let role = null; try { role = sessionStorage.getItem('vdesk-role'); } catch (e) {}
 const setRole = r => { role = r; try { sessionStorage.setItem('vdesk-role', r || ''); } catch (e) {} };
 const find = no => S.tickets.find(t => t.no === no);
-const nextNo = () => 'SJO-27-' + String(S.seq++).padStart(6, '0');
+const nextNo = () => 'GBY-27-' + String(S.seq++).padStart(6, '0');
 const hhmm = ms => new Date(ms).toTimeString().slice(0, 5);
 function logAct(who, what, rec) { S.log.unshift([hhmm(now()), who, what, rec]); }
 function timer(t) {
@@ -405,9 +433,9 @@ function priority(impact, urgency) {
 }
 function newTicket(o) {
   const t = now(), pri = o.pri || 'Medium';
-  const tk = Object.assign({ no: nextNo(), status: 'Assigned', team: 'SJO IT', who: 'Carlos Mora', start: t, due: t + TARGET[pri] * MIN, msgs: [], fresh: true, by: null }, o, { pri });
+  const tk = Object.assign({ no: nextNo(), status: 'Assigned', team: 'GBY IT', who: 'Andre Missick', start: t, due: t + TARGET[pri] * MIN, msgs: [], fresh: true, by: null }, o, { pri });
   tk.msgs.unshift({ who: o.req, role: o.reqType, text: o.desc || o.subject, type: 'public', at: t });
-  tk.msgs.push({ who: 'VDesk', role: '', text: `Assigned to Carlos Mora by rule "San José ${o.cat === 'wifi' ? 'network problems' : 'IT'}"`, type: 'sys', at: t });
+  tk.msgs.push({ who: 'VDesk', role: '', text: `Assigned to Andre Missick by rule "Grace Bay ${o.cat === 'wifi' ? 'network problems' : 'IT'}"`, type: 'sys', at: t });
   S.tickets.unshift(tk);
   logAct(o.by || o.req, `Created ticket (${o.ch})`, tk.no);
   save();
@@ -473,18 +501,27 @@ function renderStart() {
   </div>`;
 }
 
-/* ---------------- guest / visitor (phone) */
+/* ---------------- guest / visitor (web pages opened from the QR code) */
+function scanFound(kind) {
+  const cam = $('#cam'); if (!cam || cam.classList.contains('found')) return;
+  cam.classList.add('found');
+  $('#cambar').innerHTML = `<div class="hint" style="margin-bottom:.55rem">QR code found</div>
+    <div class="link"><div><small>Open website</small><span>${QR_URL.replace('https://', '')}</span></div><button class="btn sm" data-a="scan" data-k="${kind}" id="nextbtn">Go</button></div>`;
+}
 function renderPhone(kind, step) {
   strip();
   const g = S.guest, v = kind === 'visitor';
   const where = v ? 'Restaurant · Table 12' : 'Tower B · Room 214';
-  const top = `<div class="top"><span class="hl">DH</span><div><b>Demo Hotel San José</b><span>IT help</span></div></div>`;
-  const ph = (url, body) => `<div class="phone"><div class="sb"><span>${hhmm(now())}</span><span>●●● 4G</span></div><div class="url">${url}</div>${top}<div class="pb">${body}</div></div>`;
+  const top = `<div class="top"><span class="hl">DR</span><div><b>Demo Resort Grace Bay</b><span>IT help</span></div><select class="lang glang" aria-label="Language"><option>English</option><option>Español</option></select></div>`;
+  const ph = (url, body) => `<div class="gpage">${top}<main class="pb">${body}</main><div class="gfoot">Demo Resort Grace Bay · IT help</div></div>`;
   let html;
   if (step === 'scan') {
-    html = `<div class="sticker"><div class="muted small">${v ? 'On every restaurant table' : 'On the TV in room 214'}</div>${QR}<b>IT problem? Scan for help</b><div class="muted small">¿Problema técnico? Escanee aquí</div>
-      <div style="margin-top:1.2rem"><button class="btn block" data-a="scan" data-k="${kind}" id="nextbtn">Scan with phone camera</button></div></div>`;
-    $('#root').innerHTML = `<div class="phone-stage">${html}</div>`; return;
+    const sticker = `<div class="sticker"><div class="muted small">${v ? 'On every restaurant table' : 'On the TV in room 214'}</div>${QR}<b>IT problem? Scan for help</b><div class="muted small">¿Problema técnico? Escanee aquí</div></div>`;
+    html = `<div class="cam" id="cam"><div class="vf">${sticker}<div class="frame"><i></i><i></i><i></i><i></i><b></b></div></div>
+      <div class="cbar" id="cambar"><div style="font-weight:600;margin-bottom:.25rem">Camera</div><div class="hint">Point the camera at the QR code</div></div></div>
+      <div class="scan-side"><div class="muted small" style="margin-bottom:.5rem;text-align:center">The real sticker. Scan it with your own phone to open this demo.</div>${sticker}</div>`;
+    $('#root').innerHTML = `<div class="phone-stage">${html}</div>`;
+    clearTimeout(window._scanT); window._scanT = setTimeout(() => scanFound(kind), 1800); return;
   }
   if (step === 'help') {
     const c = cat(g.cat);
@@ -499,8 +536,8 @@ function renderPhone(kind, step) {
   } else if (step === 'contact') {
     html = ph('demohotels.vdesk.app/h/…', `<div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
       <h3>How can we reach you?</h3><p class="muted small">We will send updates and a link to follow your request.</p>
-      ${fld('Your name', inp('gname', g.name, v ? 'Tom Weber' : 'Ana López'))}
-      ${fld('Mobile number or email', inp('gphone', g.phone, '+506 …'), 'We send a 6-digit code to confirm it is you.')}
+      ${fld('Your name', inp('gname', g.name, v ? 'Tom Weber' : 'Sarah Mitchell'))}
+      ${fld('Mobile number or email', inp('gphone', g.phone, '+1 649 …'), 'We send a 6-digit code to confirm it is you.')}
       ${g.codeSent ? `${fld('Code we sent you', inp('gcode', g.code, '6 digits'))}<button class="btn block" data-a="gconfirm" data-k="${kind}" id="nextbtn">Confirm and send request</button><p class="small muted" style="text-align:center;margin-top:.6rem"><a data-a="gsend">Send the code again</a></p>`
         : `<button class="btn block" data-a="gsend" id="nextbtn">Send me a code</button>`}
       <p class="small muted" style="margin-top:1rem"><a data-a="gback" data-k="${kind}">‹ Back</a></p>`);
@@ -524,7 +561,7 @@ function renderPhone(kind, step) {
       ${t.msgs.filter(m => m.type === 'public').map(m => `<div class="msg ${m.who === t.req ? 'me' : ''}"><div class="w"><b>${m.who === t.req ? 'You' : esc(m.who) + ', IT'}</b> · ${hhmm(m.at)}</div>${esc(m.text)}</div>`).join('')}
       ${action}`);
   }
-  $('#root').innerHTML = `<div class="phone-stage">${html}</div>`;
+  $('#root').innerHTML = html;
 }
 
 /* ---------------- sign-in */
@@ -561,11 +598,11 @@ let openMenu = null;
 function renderApp(area, rest) {
   strip();
   const p = ROLES[role]; const here = [area, ...rest].join('/');
-  const mine = S.tickets.filter(t => t.who === 'Carlos Mora' && !['Resolved', 'Closed', 'Escalated to HQ'].includes(t.status));
+  const mine = S.tickets.filter(t => t.who === 'Andre Missick' && !['Resolved', 'Closed', 'Escalated to HQ'].includes(t.status));
   const freshN = S.tickets.filter(t => t.fresh).length;
-  const notes = role === 'tech' ? S.tickets.filter(t => t.fresh).map(t => [`New ticket ${t.no}`, t.subject, `#/tech/ticket/${t.no}`]).concat([['Time target at risk', 'SJO-27-000127 · 12 minutes left', '#/tech/ticket/SJO-27-000127']])
-    : role === 'manager' ? [['SJO-27-000115 is late', 'Wi-Fi in Conference room A', '#/mgr/tickets'], ['Weekly report ready', 'Time targets met', '#/mgr/reports']]
-    : [['Your ticket was updated', 'SJO-27-000110 · please confirm', `#/${role === 'staff' ? 'staff/ticket' : 'fd/logged'}/SJO-27-000110`]];
+  const notes = role === 'tech' ? S.tickets.filter(t => t.fresh).map(t => [`New ticket ${t.no}`, t.subject, `#/tech/ticket/${t.no}`]).concat([['Time target at risk', 'GBY-27-000127 · 12 minutes left', '#/tech/ticket/GBY-27-000127']])
+    : role === 'manager' ? [['GBY-27-000115 is late', 'Wi-Fi in Conference room A', '#/mgr/tickets'], ['Weekly report ready', 'Time targets met', '#/mgr/reports']]
+    : [['Your ticket was updated', 'GBY-27-000110 · please confirm', `#/${role === 'staff' ? 'staff/ticket' : 'fd/logged'}/GBY-27-000110`]];
   const menu = MENUS[role].map(m => m[0][0] === '@' ? `<div class="sec">${m[0].slice(1)}</div>` :
     `<a href="#/${m[1]}" class="${here.startsWith(m[1]) || (m[1] === 'tech/queue' && here.startsWith('tech/ticket')) ? 'on' : ''}">${I[m[2]]}${m[0]}${m[1] === 'tech/queue' && freshN ? `<span class="n">${freshN} new</span>` : ''}</a>`).join('');
   $('#root').innerHTML = `
@@ -613,7 +650,7 @@ function calcPri() {
 
 /* ---- staff */
 PAGES['staff/new'] = () => head('', 'Report a problem', 'IT will be told straight away. You can follow progress under My tickets.') + reportForm('staffsend');
-PAGES['staff/tickets'] = () => ticketList(S.tickets.filter(t => t.req === 'Luis Pérez'), 'staff/ticket', 'My tickets', 'Problems you reported.');
+PAGES['staff/tickets'] = () => ticketList(S.tickets.filter(t => t.req === 'Marcus Gardiner'), 'staff/ticket', 'My tickets', 'Problems you reported.');
 PAGES['staff/ticket'] = r => requesterView(find(r[0]), 'staff');
 function ticketList(list, base, title, sub) {
   return head('', title, sub) + (list.length ? `<div class="tw"><table class="t"><thead><tr><th>Ticket</th><th>Where</th><th>Status</th><th>Last update</th></tr></thead><tbody>
@@ -642,7 +679,7 @@ PAGES['fd/new'] = () => {
     ${fld('Category', sel('rcat', [['', 'Choose…'], ...CATS.map(x => [x.k, x.full])]))}
     ${fld('Where is it?', sel('rloc', ['Lobby', 'Room …', 'Restaurant', 'Bar', 'Pool', 'Conference room A']))}
     ${fld('Description', '<textarea class="inp" id="rdesc"></textarea>')}
-    <div class="row"><span class="muted small">Logged by you, María Rojas, Front desk</span><span class="sp"></span><button class="btn" data-a="fdcreate" id="nextbtn">Create ticket</button></div></div></div>`;
+    <div class="row"><span class="muted small">Logged by you, Keisha Forbes, Front desk</span><span class="sp"></span><button class="btn" data-a="fdcreate" id="nextbtn">Create ticket</button></div></div></div>`;
 };
 AFTER['fd/new'] = () => { if ($('#fdq')) fdSearch(); };
 function fdSearch() {
@@ -650,22 +687,22 @@ function fdSearch() {
   const r = q ? S.contacts.filter(c => (c.name + c.room + c.phone).toLowerCase().includes(q)) : [];
   box.innerHTML = r.map(c => `<button class="msg" style="width:100%;text-align:left;display:flex;gap:.6rem;align-items:center;cursor:pointer" data-a="fdpick" data-k="${esc(c.name)}"><span class="avatar">${initials(c.name)}</span><span><b>${esc(c.name)}</b> <span class="chip">${c.type}</span><div class="small muted">${c.room ? 'Room ' + c.room + ' · ' : ''}${esc(c.phone)}</div></span></button>`).join('') || (q ? '<p class="small muted">No one found. Add a new person below.</p>' : '');
 }
-PAGES['fd/logged'] = r => r[0] ? requesterView(find(r[0]), 'fd') : ticketList(S.tickets.filter(t => t.by === 'María Rojas' || t.req === 'María Rojas'), 'fd/logged', 'Tickets I logged', 'Tickets you created for guests, and your own.');
+PAGES['fd/logged'] = r => r[0] ? requesterView(find(r[0]), 'fd') : ticketList(S.tickets.filter(t => t.by === 'Keisha Forbes' || t.req === 'Keisha Forbes'), 'fd/logged', 'Tickets I logged', 'Tickets you created for guests, and your own.');
 
 /* ---- technician */
 let qTab = 'mine', qSearch = '', qPri = '';
 function queue(kind) {
   let list = S.tickets.filter(t => !['Closed'].includes(t.status));
-  if (kind === 'mine') list = list.filter(t => t.who === 'Carlos Mora' && !['Resolved', 'Escalated to HQ'].includes(t.status));
+  if (kind === 'mine') list = list.filter(t => t.who === 'Andre Missick' && !['Resolved', 'Escalated to HQ'].includes(t.status));
   if (kind === 'team') list = list.filter(t => !t.who);
   if (qSearch) list = list.filter(t => (t.no + t.subject + t.loc + t.req).toLowerCase().includes(qSearch.toLowerCase()));
   if (qPri) list = list.filter(t => t.pri === qPri);
   const order = { Critical: 0, High: 1, Medium: 2, Low: 3 };
   list.sort((a, b) => (b.fresh - a.fresh) || (order[a.pri] - order[b.pri]) || (a.due - b.due));
-  const open = S.tickets.filter(t => t.who === 'Carlos Mora' && !['Resolved', 'Closed', 'Escalated to HQ'].includes(t.status));
+  const open = S.tickets.filter(t => t.who === 'Andre Missick' && !['Resolved', 'Closed', 'Escalated to HQ'].includes(t.status));
   const late = open.filter(t => !t.paused && t.status !== 'Waiting on requester' && t.due < now()).length;
   const risk = open.filter(t => !t.paused && t.due > now() && (t.due - now()) < (t.due - t.start) * .25).length;
-  return head('', kind === 'mine' ? 'My queue' : 'Team queue · San José IT', kind === 'mine' ? 'Tickets assigned to you. Most urgent first.' : 'Tickets waiting for any technician in the team. Take one to make it yours.', '<a class="btn" href="#/tech/new">New ticket</a>') +
+  return head('', kind === 'mine' ? 'My queue' : 'Team queue · Grace Bay IT', kind === 'mine' ? 'Tickets assigned to you. Most urgent first.' : 'Tickets waiting for any technician in the team. Take one to make it yours.', '<a class="btn" href="#/tech/new">New ticket</a>') +
     (kind === 'mine' ? `<div class="tiles">${tile('Open', open.length, 'assigned to you')}${tile('At risk', risk, 'under 25% of time left')}${tile('Late', late, 'goes to HQ automatically')}${tile('Resolved today', 5 + S.tickets.filter(t => t.status === 'Resolved' && t.resolvedAt).length, 'well done')}</div>` : '') +
     `<div class="row" style="margin-bottom:.7rem"><input class="inp" id="qsearch" style="max-width:18rem" placeholder="Search number, room, person…" value="${esc(qSearch)}">${sel('qpri', [['', 'All priorities'], 'Critical', 'High', 'Medium', 'Low'], qPri).replace('class="inp"', 'class="inp" style="width:auto"')}<span class="sp"></span><span class="small muted">Timers: <span class="timer ok">on track</span> · <span class="timer risk">at risk</span> · <span class="timer late">late</span></span></div>
     <div class="tw"><table class="t"><thead><tr><th>Ticket</th><th>Where</th><th>Priority</th><th>Status</th><th>Requester</th><th>Time target</th>${kind === 'team' ? '<th></th>' : ''}</tr></thead><tbody>
@@ -680,12 +717,12 @@ PAGES['tech/ticket'] = r => {
   const t = find(r[0]); if (!t) return '<div class="empty">Ticket not found.</div>';
   if (t.fresh) { t.fresh = false; save(); }
   const c = cat(t.cat);
-  const similar = { tv: [['LIB-27-000048', 'TV no signal on every channel. Network reset and firmware update fixed it.', '92%'], ['SJO-26-004410', 'HDMI board replaced by Samsung service.', '71%']], wifi: [['SJO-26-003902', 'Access point overloaded during events; added a second AP.', '88%']], pos: [['TAM-27-000210', 'POS lost Wi-Fi after router change; re-paired to POS network.', '90%']], key: [['LIB-26-002201', 'Encoder USB cable loose; replaced cable.', '84%']] }[t.cat] || [];
+  const similar = { tv: [['LWD-27-000048', 'TV no signal on every channel. Network reset and firmware update fixed it.', '92%'], ['GBY-26-004410', 'HDMI board replaced by Samsung service.', '71%']], wifi: [['GBY-26-003902', 'Access point overloaded during events; added a second AP.', '88%']], pos: [['GDT-27-000210', 'POS lost Wi-Fi after router change; re-paired to POS network.', '90%']], key: [['LWD-26-002201', 'Encoder USB cable loose; replaced cable.', '84%']] }[t.cat] || [];
   const closed = ['Resolved', 'Closed', 'Escalated to HQ'].includes(t.status);
   return head('<a href="#/tech/queue">‹ My queue</a>', `${t.no} · ${esc(t.subject)}`, `${esc(t.loc)} · ${t.ch === 'QR' ? 'raised by the guest with the QR code' : 'raised by ' + esc(t.by || t.req)}`,
     closed ? statusChip(t.status) : `<button class="btn ghost" data-a="colleague" data-k="${t.no}">Ask a colleague</button><button class="btn ghost" data-a="escalate" data-k="${t.no}">Escalate to HQ</button><button class="btn" data-a="resolve" data-k="${t.no}">Resolve</button>`) +
   `<div class="grid g-side"><div>
-    ${t.msgs.map(m => m.type === 'sys' ? `<div class="msg sys">${esc(m.text)} · ${hhmm(m.at)}</div>` : `<div class="msg ${m.type === 'note' ? 'note' : (m.who === 'Carlos Mora' ? 'me' : '')}"><div class="w"><b>${esc(m.who)}</b>${m.role ? ' · ' + esc(m.role) : ''} · ${m.type === 'note' ? 'internal note · ' : ''}${hhmm(m.at)}</div>${esc(m.text)}${m.photo ? ' <span class="attach">IMG_2041.jpg</span>' : ''}</div>`).join('')}
+    ${t.msgs.map(m => m.type === 'sys' ? `<div class="msg sys">${esc(m.text)} · ${hhmm(m.at)}</div>` : `<div class="msg ${m.type === 'note' ? 'note' : (m.who === 'Andre Missick' ? 'me' : '')}"><div class="w"><b>${esc(m.who)}</b>${m.role ? ' · ' + esc(m.role) : ''} · ${m.type === 'note' ? 'internal note · ' : ''}${hhmm(m.at)}</div>${esc(m.text)}${m.photo ? ' <span class="attach">IMG_2041.jpg</span>' : ''}</div>`).join('')}
     ${closed ? '' : `<div class="card" style="margin-top:.8rem;padding-top:.6rem">
       <div class="tabs"><button class="${tTab === 'reply' ? 'on' : ''}" data-a="ttab" data-k="reply">Reply to ${esc(t.req.split(' ')[0])}</button><button class="${tTab === 'note' ? 'on' : ''}" data-a="ttab" data-k="note">Internal note</button></div>
       <textarea class="inp" id="tmsg" placeholder="${tTab === 'reply' ? 'The requester will see this' : 'Only the IT team sees this'}"></textarea>
@@ -709,39 +746,39 @@ PAGES['tech/kb'] = r => {
 
 /* ---- manager */
 let mBranch = 'all', mPeriod = '30';
-const BR = { all: [1, 'All branches'], SJO: [.32, 'San José'], LIB: [.22, 'Liberia'], TAM: [.21, 'Tamarindo'], PTY: [.25, 'Panamá'] };
+const BR = { all: [1, 'All branches'], GBY: [.32, 'Grace Bay'], LWD: [.22, 'Leeward'], GDT: [.21, 'Grand Turk'], NCA: [.25, 'North Caicos'] };
 PAGES['mgr/dash'] = () => {
   const f = BR[mBranch][0] * (mPeriod === '7' ? .25 : mPeriod === '90' ? 3 : 1);
   const extra = S.tickets.filter(t => t.fresh || t.resolvedAt).length;
   const n = x => Math.max(1, Math.round(x * f));
-  const ontime = mBranch === 'TAM' ? 86 : mBranch === 'SJO' ? 95 : 94;
+  const ontime = mBranch === 'GDT' ? 86 : mBranch === 'GBY' ? 95 : 94;
   const cats = [['Wi-Fi', 34], ['Room TV', 21], ['POS', 14], ['PC / printer', 12], ['Accounts', 10], ['Other', 9]];
   const pts = (arr, off) => arr.map((v, i) => `${i * 30},${150 - v * f * (mBranch === 'all' ? 1.6 : 4) - off}`).join(' ');
   const o = [42, 38, 45, 51, 47, 36, 30, 44, 49, 53, 48, 41, 35, 46], c = [40, 39, 41, 48, 50, 38, 33, 40, 47, 50, 51, 43, 37, 42];
   return head('', 'Dashboard', 'Live figures. Click a figure to see the tickets behind it.', `${sel('mbranch', Object.entries(BR).map(([k, v]) => [k, v[1]]), mBranch).replace('class="inp"', 'class="inp" style="width:auto"')}${sel('mperiod', [['7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days']], mPeriod).replace('class="inp"', 'class="inp" style="width:auto"')}`) +
-   `<div class="tiles">${tile('Open tickets', n(128) + (mBranch === 'all' || mBranch === 'SJO' ? extra : 0), '+12 vs previous period', 'nav', '#/mgr/tickets')}${tile('Late', n(9), 'past their time target', 'nav', '#/mgr/tickets/late')}${tile('On time', ontime + '%', 'target 95%')}${tile('First reply', '14 min', 'average')}${tile('Rating', '4.6 / 5', n(312) + ' ratings')}</div>
+   `<div class="tiles">${tile('Open tickets', n(128) + (mBranch === 'all' || mBranch === 'GBY' ? extra : 0), '+12 vs previous period', 'nav', '#/mgr/tickets')}${tile('Late', n(9), 'past their time target', 'nav', '#/mgr/tickets/late')}${tile('On time', ontime + '%', 'target 95%')}${tile('First reply', '14 min', 'average')}${tile('Rating', '4.6 / 5', n(312) + ' ratings')}</div>
    <div class="grid g2">
     <div class="card"><h3>Tickets opened and closed</h3><svg viewBox="0 0 400 160" width="100%" height="170"><g stroke="#eef0f5">${[30, 70, 110, 150].map(y => `<line x1="0" x2="400" y1="${y}" y2="${y}"/>`).join('')}</g><polyline fill="none" stroke="#5b5fd6" stroke-width="2.2" points="${pts(o, 0)}"/><polyline fill="none" stroke="#7cc4a0" stroke-width="2.2" stroke-dasharray="6 4" points="${pts(c, 0)}"/></svg><div class="small muted"><span style="color:#5b5fd6">━</span> opened &nbsp; <span style="color:#3f9e6e">╍</span> closed</div></div>
     <div class="card"><h3>By problem type</h3>${cats.map(([k, v]) => `<div class="row small" style="flex-wrap:nowrap;margin-bottom:.5rem"><span style="width:6.5rem">${k}</span><div class="bar" style="flex:1"><i style="width:${v * 2.4}%"></i></div><span style="width:2.3rem;text-align:right">${v}%</span></div>`).join('')}</div>
     <div class="card"><h3>By branch</h3><table class="t"><thead><tr><th>Branch</th><th>Open</th><th>Late</th><th>On time</th></tr></thead><tbody>
-     <tr class="click" data-a="mbr" data-k="SJO"><td>San José (HQ)</td><td>${36 + extra}</td><td>2</td><td>95%</td></tr><tr class="click" data-a="mbr" data-k="LIB"><td>Liberia</td><td>26</td><td>1</td><td>94%</td></tr><tr class="click" data-a="mbr" data-k="TAM"><td>Tamarindo</td><td>26</td><td><b style="color:var(--vs-color-danger)">3</b></td><td>86%</td></tr><tr class="click" data-a="mbr" data-k="PTY"><td>Panamá</td><td>29</td><td>1</td><td>96%</td></tr></tbody></table></div>
-    <div class="card"><h3>Technicians</h3><table class="t"><thead><tr><th>Name</th><th>Open</th><th>Resolved this week</th><th>Rating</th></tr></thead><tbody><tr><td>Carlos Mora</td><td>${S.tickets.filter(t => t.who === 'Carlos Mora' && !['Resolved', 'Closed'].includes(t.status)).length}</td><td>${18 + S.tickets.filter(t => t.resolvedAt).length}</td><td>4.8</td></tr><tr><td>José Solís</td><td>7</td><td>14</td><td>4.5</td></tr><tr><td>Ana Vargas</td><td>4</td><td>21</td><td>4.9</td></tr></tbody></table></div>
+     <tr class="click" data-a="mbr" data-k="GBY"><td>Grace Bay (HQ)</td><td>${36 + extra}</td><td>2</td><td>95%</td></tr><tr class="click" data-a="mbr" data-k="LWD"><td>Leeward</td><td>26</td><td>1</td><td>94%</td></tr><tr class="click" data-a="mbr" data-k="GDT"><td>Grand Turk</td><td>26</td><td><b style="color:var(--vs-color-danger)">3</b></td><td>86%</td></tr><tr class="click" data-a="mbr" data-k="NCA"><td>North Caicos</td><td>29</td><td>1</td><td>96%</td></tr></tbody></table></div>
+    <div class="card"><h3>Technicians</h3><table class="t"><thead><tr><th>Name</th><th>Open</th><th>Resolved this week</th><th>Rating</th></tr></thead><tbody><tr><td>Andre Missick</td><td>${S.tickets.filter(t => t.who === 'Andre Missick' && !['Resolved', 'Closed'].includes(t.status)).length}</td><td>${18 + S.tickets.filter(t => t.resolvedAt).length}</td><td>4.8</td></tr><tr><td>Shawn Ewing</td><td>7</td><td>14</td><td>4.5</td></tr><tr><td>Natalie Handfield</td><td>4</td><td>21</td><td>4.9</td></tr></tbody></table></div>
    </div>`;
 };
 PAGES['mgr/tickets'] = r => {
   let list = S.tickets.slice(); if (r[0] === 'late') list = list.filter(t => !t.paused && !['Resolved', 'Closed'].includes(t.status) && t.due < now());
   return head('<a href="#/mgr/dash">‹ Dashboard</a>', r[0] === 'late' ? 'Late tickets' : 'All tickets', 'Read-only view for managers.') +
-   `<div class="tw"><table class="t"><thead><tr><th>Ticket</th><th>Branch</th><th>Priority</th><th>Status</th><th>Technician</th><th>Time target</th></tr></thead><tbody>${list.map(t => `<tr><td><b>${t.no}</b><div class="small muted">${esc(t.subject)}</div></td><td>San José</td><td>${priChip(t.pri)}</td><td>${statusChip(t.status)}</td><td>${t.who || 'Team queue'}</td><td>${timer(t)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No late tickets.</td></tr>'}</tbody></table></div>`;
+   `<div class="tw"><table class="t"><thead><tr><th>Ticket</th><th>Branch</th><th>Priority</th><th>Status</th><th>Technician</th><th>Time target</th></tr></thead><tbody>${list.map(t => `<tr><td><b>${t.no}</b><div class="small muted">${esc(t.subject)}</div></td><td>Grace Bay</td><td>${priChip(t.pri)}</td><td>${statusChip(t.status)}</td><td>${t.who || 'Team queue'}</td><td>${timer(t)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No late tickets.</td></tr>'}</tbody></table></div>`;
 };
 let repRun = false;
 PAGES['mgr/reports'] = () => head('', 'Reports', 'Choose a report and period, then view, export or schedule it.', `<button class="btn ghost" data-a="sched">Schedule…</button>`) +
-  `<div class="card" style="margin-bottom:1rem"><div class="grid g3">${fld('Report', sel('rrep', ['Time targets met', 'Tickets by branch and status', 'Technician workload', 'Problem types', 'Guest and staff satisfaction']))}${fld('Period', sel('rper', ['This month', 'Last month', 'Last 3 months']))}${fld('Branch', sel('rbr', ['All branches', 'San José', 'Liberia', 'Tamarindo', 'Panamá']))}</div><div class="row"><span class="sp"></span><button class="btn" data-a="runrep" id="nextbtn">View report</button></div></div>
+  `<div class="card" style="margin-bottom:1rem"><div class="grid g3">${fld('Report', sel('rrep', ['Time targets met', 'Tickets by branch and status', 'Technician workload', 'Problem types', 'Guest and staff satisfaction']))}${fld('Period', sel('rper', ['This month', 'Last month', 'Last 3 months']))}${fld('Branch', sel('rbr', ['All branches', 'Grace Bay', 'Leeward', 'Grand Turk', 'North Caicos']))}</div><div class="row"><span class="sp"></span><button class="btn" data-a="runrep" id="nextbtn">View report</button></div></div>
   <div id="repout">${repRun ? repTable() : '<div class="card empty">Choose a report and press View report.</div>'}</div>
   <div class="card" style="margin-top:1rem"><h3>Scheduled reports</h3>${S.schedules.map(s => `<div class="small" style="margin-bottom:.35rem"><b>${s[0]}</b> · ${s[1]} · ${s[2]} · to ${esc(s[3])}</div>`).join('')}</div>`;
 function repTable() {
   return `<div class="card"><div class="row" style="margin-bottom:.7rem"><h3 style="margin:0">${esc(val('rrep') || 'Time targets met')}</h3><span class="sp"></span><button class="btn sm ghost" data-a="export" data-k="PDF">Export PDF</button><button class="btn sm ghost" data-a="export" data-k="Excel">Export Excel</button></div>
    <div class="tw"><table class="t"><thead><tr><th>Branch</th><th>Priority</th><th>Tickets</th><th>First reply on time</th><th>Fixed on time</th><th>On time</th></tr></thead><tbody>
-   <tr><td>San José</td><td>Critical</td><td>9</td><td>9</td><td>8</td><td><span class="chip green">89%</span></td></tr><tr><td>San José</td><td>High</td><td>64</td><td>62</td><td>60</td><td><span class="chip green">94%</span></td></tr><tr><td>Liberia</td><td>High</td><td>41</td><td>40</td><td>36</td><td><span class="chip amber">88%</span></td></tr><tr><td>Tamarindo</td><td>High</td><td>38</td><td>33</td><td>30</td><td><span class="chip red">79%</span></td></tr><tr><td><b>All</b></td><td></td><td><b>412</b></td><td><b>398</b></td><td><b>386</b></td><td><b>94%</b></td></tr></tbody></table></div></div>`;
+   <tr><td>Grace Bay</td><td>Critical</td><td>9</td><td>9</td><td>8</td><td><span class="chip green">89%</span></td></tr><tr><td>Grace Bay</td><td>High</td><td>64</td><td>62</td><td>60</td><td><span class="chip green">94%</span></td></tr><tr><td>Leeward</td><td>High</td><td>41</td><td>40</td><td>36</td><td><span class="chip amber">88%</span></td></tr><tr><td>Grand Turk</td><td>High</td><td>38</td><td>33</td><td>30</td><td><span class="chip red">79%</span></td></tr><tr><td><b>All</b></td><td></td><td><b>412</b></td><td><b>398</b></td><td><b>386</b></td><td><b>94%</b></td></tr></tbody></table></div></div>`;
 }
 PAGES['mgr/wall'] = () => {
   const open = S.tickets.filter(t => !['Resolved', 'Closed'].includes(t.status));
@@ -760,14 +797,14 @@ PAGES['adm/setup'] = () => {
 };
 const admHead = (t, s, a = '') => head('<a href="#/adm/setup">Setup checklist</a>', t, s, a);
 PAGES['adm/company'] = () => admHead('Company profile and look', 'How VDesk looks for your staff and guests.', '<button class="btn" data-a="admsave" data-k="company" id="nextbtn">Save</button>') +
-  `<div class="grid g2"><div class="card">${fld('Company name', inp('cname', 'Demo Hotel Group'))}${fld('Web address', '<input class="inp" value="demohotels.vdesk.app" disabled>', 'Your own address can be added later')}<div class="grid g2" style="gap:.7rem">${fld('Default language', sel('clang', ['Español', 'English']))}${fld('Time zone', sel('ctz', ['America/Costa_Rica', 'America/Panama']))}</div></div>
+  `<div class="grid g2"><div class="card">${fld('Company name', inp('cname', 'Demo Hotel Group'))}${fld('Web address', '<input class="inp" value="demohotels.vdesk.app" disabled>', 'Your own address can be added later')}<div class="grid g2" style="gap:.7rem">${fld('Default language', sel('clang', ['Español', 'English']))}${fld('Time zone', sel('ctz', ['America/Grand_Turk', 'America/Grand_Turk']))}</div></div>
    <div class="card">${fld('Logo', '<button class="btn ghost" data-a="toastmsg" data-k="Logo uploaded (demo)">Upload logo</button>')}${fld('Main colour', `<div class="row"><input type="color" id="ccol" value="#24617d" style="width:3rem;height:2.2rem;border:1px solid var(--vs-color-border);border-radius:6px;padding:2px"><span class="small muted">Used on buttons and the guest page</span></div>`)}</div></div>`;
 PAGES['adm/branches'] = () => admHead('Branches', 'Each hotel with its own time zone, language, working hours and holidays.', '<button class="btn" data-a="addbranch" id="nextbtn">Add branch</button>') +
   `<div class="grid g-side"><div class="tw"><table class="t"><thead><tr><th>Code</th><th>Branch</th><th>Country</th><th>Time zone</th><th></th></tr></thead><tbody>${S.branches.map(b => `<tr><td><b>${b[0]}</b></td><td>${esc(b[1])}</td><td>${b[2]}</td><td class="small">${b[3]}</td><td>${b[4] ? '<span class="chip blue">Head office</span>' : ''}</td></tr>`).join('')}</tbody></table></div>
-  <div class="card"><h3>San José · working hours</h3><table class="t"><tr><td>Mon – Fri</td><td>08:00 – 17:00</td></tr><tr><td>Saturday</td><td>08:00 – 12:00</td></tr><tr><td>Sunday</td><td class="muted">closed</td></tr></table><h3 style="margin-top:1rem">Holidays</h3><div class="small">11 Apr · Juan Santamaría<br>1 May · Labour Day<br>25 Jul · Guanacaste Day</div><p class="small muted" style="margin-top:.7rem">Guest tickets use a 24/7 clock, so they keep counting at night.</p></div></div>`;
+  <div class="card"><h3>Grace Bay · working hours</h3><table class="t"><tr><td>Mon – Fri</td><td>08:00 – 17:00</td></tr><tr><td>Saturday</td><td>08:00 – 12:00</td></tr><tr><td>Sunday</td><td class="muted">closed</td></tr></table><h3 style="margin-top:1rem">Holidays</h3><div class="small">11 Apr · Juan Santamaría<br>1 May · Labour Day<br>25 Jul · Guanacaste Day</div><p class="small muted" style="margin-top:.7rem">Guest tickets use a 24/7 clock, so they keep counting at night.</p></div></div>`;
 let treeOpen = { tb: true, f2: true, rest: false };
 PAGES['adm/locations'] = () => admHead('Locations and QR codes', 'Places inside each branch. Every location has its own QR code.', '<button class="btn ghost" data-a="qrprint">Print QR codes</button><button class="btn" data-a="addloc" id="nextbtn">Add location</button>') +
-  `<div class="card"><div class="row" style="margin-bottom:.8rem">${sel('lbr', ['Demo Hotel San José']).replace('class="inp"', 'class="inp" style="width:auto"')}<span class="small muted">Click a building or floor to open it.</span></div>
+  `<div class="card"><div class="row" style="margin-bottom:.8rem">${sel('lbr', ['Demo Resort Grace Bay']).replace('class="inp"', 'class="inp" style="width:auto"')}<span class="small muted">Click a building or floor to open it.</span></div>
    <div class="tree"><ul>
     <li><button data-a="tree" data-k="tb">${treeOpen.tb ? '▾' : '▸'} <b>Tower B</b></button> <span class="chip">Building</span>${treeOpen.tb ? `<ul><li><button data-a="tree" data-k="f2">${treeOpen.f2 ? '▾' : '▸'} Floor 2</button> <span class="chip">Floor</span>${treeOpen.f2 ? `<ul><li>Room 213</li><li>Room 214 <span class="small muted">· QR k3Vx9Q</span></li><li>Room 215</li><li class="muted small">+ 22 more rooms</li></ul>` : ''}</li><li>▸ Floor 3</li></ul>` : ''}</li>
     <li><button data-a="tree" data-k="rest">${treeOpen.rest ? '▾' : '▸'} <b>Restaurant</b></button> <span class="chip">Outlet</span>${treeOpen.rest ? '<ul><li>Table 1 … Table 24</li></ul>' : ''}</li>
@@ -794,7 +831,7 @@ const CONN = [['smtp', 'Email (SMTP)', 'Send email from it@demohotels.com'], ['m
 PAGES['adm/connections'] = () => admHead('Connections', 'Outside services VDesk can use. You open and pay for them in your own name; VDesk only connects.') +
   `<div class="grid g3">${CONN.map(c => `<div class="card"><div class="row"><b>${c[1]}</b><span class="sp"></span>${S.conns[c[0]] ? '<span class="chip green">Connected</span>' : '<span class="chip">Not connected</span>'}</div><p class="small muted" style="margin:.4rem 0 .8rem">${c[2]}</p><button class="btn sm ${S.conns[c[0]] ? 'ghost' : ''}" data-a="conn" data-k="${c[0]}" ${c[0] === 'sms' ? 'id="nextbtn"' : ''}>${S.conns[c[0]] ? 'Settings' : 'Connect'}</button></div>`).join('')}</div>`;
 PAGES['adm/activity'] = () => admHead('Activity log', 'Who did what, and when. Includes everything done in this demo.', '<button class="btn ghost" data-a="export" data-k="Excel">Export</button>') +
-  `<div class="tw"><table class="t"><thead><tr><th>Time</th><th>Who</th><th>What</th><th>Record</th></tr></thead><tbody>${S.log.concat([['09:15', 'Daniel Soto', 'Changed time target High from 10 h to 8 h', 'Guests 24/7'], ['08:02', 'Elena Vargas', 'Exported report "Time targets met"', 'Report']]).map(l => `<tr><td>${l[0]}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td></tr>`).join('')}</tbody></table></div>`;
+  `<div class="tw"><table class="t"><thead><tr><th>Time</th><th>Who</th><th>What</th><th>Record</th></tr></thead><tbody>${S.log.concat([['09:15', 'Ryan Clarke', 'Changed time target High from 10 h to 8 h', 'Guests 24/7'], ['08:02', 'Diane Williams', 'Exported report "Time targets met"', 'Report']]).map(l => `<tr><td>${l[0]}</td><td>${esc(l[1])}</td><td>${esc(l[2])}</td><td>${esc(l[3])}</td></tr>`).join('')}</tbody></table></div>`;
 PAGES['me/profile'] = () => { const p = ROLES[role]; return head('', 'My profile', 'How you appear on tickets, and which alerts you receive.', '<button class="btn" data-a="toastmsg" data-k="Profile saved">Save</button>') +
   `<div class="grid g2"><div class="card"><div class="row" style="margin-bottom:1rem"><span class="avatar lg">${initials(p.who)}</span><button class="btn ghost sm" data-a="toastmsg" data-k="Photo updated (demo)">Change photo</button></div>${fld('Name', inp('pn', p.who))}${fld('Language', sel('pl', ['English', 'Español']))}${fld('Password', '<button class="btn ghost sm" data-a="toastmsg" data-k="Password change opens in the full app">Change password</button>')}</div>
   <div class="card"><h3>Alerts</h3><table class="t"><thead><tr><th></th><th>In app</th><th>Email</th><th>SMS</th></tr></thead><tbody>${['New ticket for me', 'Requester replied', 'Time target at risk'].map(a => `<tr><td>${a}</td><td><input type="checkbox" class="cbx" checked></td><td><input type="checkbox" class="cbx" checked></td><td><input type="checkbox" class="cbx"></td></tr>`).join('')}</tbody></table></div></div>`; };
@@ -802,16 +839,16 @@ PAGES['me/profile'] = () => { const p = ROLES[role]; return head('', 'My profile
 /* =================================================================== help panel */
 const HELP = {
   start: { who: 'Start here', title: 'Pick a person', steps: ['The left group are people who ask for help without an account: a guest in a room and a visitor without a room.', 'The right group is the hotel team. Each one signs in and sees only what their job needs.', 'For a full story, follow the suggested walk-through at the bottom: start with the hotel guest.'], next: 'Click "Hotel guest" to begin.' },
-  'guest/scan': { title: 'The QR sticker', steps: ['This is the sticker on the TV in room 214. The guest points the phone camera at it.', 'The phone opens the VDesk help page with the hotel and room already known. No app, no password.'], next: 'Click "Scan with phone camera".', target: '#nextbtn' },
+  'guest/scan': { title: 'Scan the QR sticker', steps: ['The guest points the phone camera at the sticker on the TV in room 214.', 'The camera finds the code and shows the link to the VDesk help page.', 'Press Go. The page opens with the hotel and room already known. No app, no password.'], fill: () => scanFound(route[0]), next: 'Press Go.', target: '#nextbtn' },
   'guest/help': { title: 'Tell us the problem', steps: ['Pick what is not working. A quick tip appears for common problems.', 'If the tip solves it, the guest can stop here.', 'Otherwise add a few words and, if you like, a photo, then press Next.'], fill: () => { S.guest.cat = 'tv'; S.guest.desc = 'The screen says "No signal" on every channel.'; S.guest.photo = true; save(); render(); }, next: 'Press Next.', target: '#nextbtn' },
-  'guest/contact': { title: 'Confirm it is you', steps: ['Enter a name and a mobile number or email.', 'Press "Send me a code". The code arrives by SMS (shown at the bottom of the screen).', 'Type the code and press "Confirm and send request".'], fill: () => { const g = S.guest; g.name = route[0] === 'visitor' ? 'Tom Weber' : 'Ana López'; g.phone = route[0] === 'visitor' ? '+49 151 2345 678' : '+506 7000 1122'; g.codeSent = true; g.code = '481203'; save(); render(); toast('<b>SMS</b> · Your VDesk code is <b>481203</b>', 'sms'); }, next: 'Press "Confirm and send request".', target: '#nextbtn' },
+  'guest/contact': { title: 'Confirm it is you', steps: ['Enter a name and a mobile number or email.', 'Press "Send me a code". The code arrives by SMS (shown at the bottom of the screen).', 'Type the code and press "Confirm and send request".'], fill: () => { const g = S.guest; g.name = route[0] === 'visitor' ? 'Tom Weber' : 'Sarah Mitchell'; g.phone = route[0] === 'visitor' ? '+49 151 2345 678' : '+1 649 231 1122'; g.codeSent = true; g.code = '481203'; save(); render(); toast('<b>SMS</b> · Your VDesk code is <b>481203</b>', 'sms'); }, next: 'Press "Confirm and send request".', target: '#nextbtn' },
   'guest/sent': { title: 'Request sent', steps: ['The guest gets a ticket number and a link by SMS.', 'At this moment the IT technician sees the ticket at the top of the queue, already assigned by the rules.'], next: 'Press "Follow my request".', target: '#nextbtn' },
   'guest/track': { title: 'Follow the request', steps: ['This page shows every update. The guest can reply here.', 'Now let the IT technician work on it: use the button below to switch person and open this ticket.', 'When the technician resolves it, come back as the guest to confirm and rate.'], actions: [['Switch to the IT technician', 'switchtech']], next: 'If the ticket is already resolved, confirm it and give stars.', target: '#nextbtn', fill: () => { const t = find(S.guest.ticket); if (t && t.status === 'Closed') { S.guest.stars = 5; save(); render(); setv('gcomment', 'Fixed in 20 minutes, thank you!'); } } },
   signin: { title: 'Sign in', steps: ['Hotel team members sign in with their work email and password.', 'Managers and administrators also enter a code from an authenticator app (two-step verification).', 'Companies using Microsoft or Google accounts can sign in with those instead.'], fill: () => { setv('suser', $('#suser').placeholder); setv('spass', 'demo1234'); }, next: 'Press "Sign in".', target: '#nextbtn' },
   'signin/code': { title: 'Two-step verification', steps: ['Type the 6 digits from the authenticator app. In this demo any 6 digits work.'], fill: () => { '290415'.split('').forEach((d, i) => setv('c' + i, d)); }, next: 'Press Verify.', target: '#nextbtn' },
   'signin/forgot': { title: 'Forgot password', steps: ['Enter the work email; a reset link is sent.'], fill: () => setv('femail', 'me@demohotels.com'), next: 'Press "Send reset link".', target: '#nextbtn' },
   'staff/new': { title: 'Report a problem', steps: ['Choose the category and where the problem is.', 'Answer the two questions. The priority is worked out for you; nobody has to choose "urgent".', 'Send. IT is told straight away and you can follow it under My tickets.'], fill: () => { setv('rcat', 'pos'); setv('rloc', 'Pool bar'); setv('rsub', 'Card machine at the pool bar not connecting'); setv('rdesc', 'Shows "No connection" since 15:00. Guests can only pay cash.'); $('[data-group=imp] [data-v=few]').click(); $('[data-group=urg] [data-v=block]').click(); }, next: 'Press "Send ticket".', target: '#nextbtn' },
-  'staff/tickets': { title: 'My tickets', steps: ['Every problem you reported, with its status.', 'Open one to read replies or answer the technician.', 'Resolved ones ask you to confirm: try SJO-27-000110.'] },
+  'staff/tickets': { title: 'My tickets', steps: ['Every problem you reported, with its status.', 'Open one to read replies or answer the technician.', 'Resolved ones ask you to confirm: try GBY-27-000110.'] },
   'staff/ticket': { title: 'Ticket conversation', steps: ['Read what IT wrote and reply in the box.', 'When IT resolves it, confirm it works or say it is still a problem.'], fill: () => setv('rqmsg', 'Thanks, I will try that now.'), target: '#nextbtn' },
   'fd/new': { title: 'Ticket for a guest', steps: ['Search the guest by name, room or phone, or add a new person.', 'Choose the category, place and describe the problem.', 'Create. The guest receives the ticket number by SMS and can follow it, even after leaving.'], fill: () => { S.fdContact = S.contacts.find(c => c.name === 'Tom Weber'); render(); setv('rcat', 'email'); setv('rloc', 'Lobby'); setv('rdesc', 'Guest checking out says the invoice email never arrived.'); setv('fdch', 'SMS'); }, next: 'Press "Create ticket".', target: '#nextbtn' },
   'fd/logged': { title: 'Tickets you logged', steps: ['Tickets you created for guests stay linked to the guest, and you can see their progress here.'] },
@@ -827,9 +864,9 @@ const HELP = {
   'mgr/wall': { title: 'Wallboard', steps: ['Made for a TV in the IT office: big numbers and the open tickets.'] },
   'adm/setup': { title: 'Setup checklist', steps: ['The steps from the proposal, in order. Green ones are done.', 'Open a step to complete it. "Locations and QR codes", "Priorities and time targets", "Assignment rules" and "Connections" are still open.'] },
   'adm/company': { title: 'Company profile', steps: ['Name, language, time zone, logo and colour.'], target: '#nextbtn' },
-  'adm/branches': { title: 'Branches', steps: ['Add each hotel. Working hours and holidays make time targets fair.'], fill: () => { $('#nextbtn').click(); setTimeout(() => { setv('bcode', 'JAC'); setv('bname', 'Demo Hotel Jacó'); setv('bcountry', 'Costa Rica'); }, 50); }, next: 'Press Add in the form.' },
+  'adm/branches': { title: 'Branches', steps: ['Add each hotel. Working hours and holidays make time targets fair.'], fill: () => { $('#nextbtn').click(); setTimeout(() => { setv('bcode', 'JAC'); setv('bname', 'Demo Hotel Jacó'); setv('bcountry', 'Turks and Caicos'); }, 50); }, next: 'Press Add in the form.' },
   'adm/locations': { title: 'Locations and QR codes', steps: ['Build the tree of places: buildings, floors, rooms, outlets.', 'Print QR stickers for a floor or for restaurant tables.'], fill: () => { $('#nextbtn').click(); setTimeout(() => setv('lname', 'Spa'), 50); }, next: 'Press Add in the form.' },
-  'adm/users': { title: 'Users', steps: ['Invite each person with their branch and role. They receive an email to set a password.'], fill: () => { $('#nextbtn').click(); setTimeout(() => { setv('uname', 'Sofía Jiménez'); setv('uemail', 'sofia.jimenez@demohotels.com'); setv('urole', 'IT technician'); setv('ubranch', 'Liberia'); }, 50); }, next: 'Press "Send invitation".' },
+  'adm/users': { title: 'Users', steps: ['Invite each person with their branch and role. They receive an email to set a password.'], fill: () => { $('#nextbtn').click(); setTimeout(() => { setv('uname', 'Sofía Jiménez'); setv('uemail', 'sofia.jimenez@demohotels.com'); setv('urole', 'IT technician'); setv('ubranch', 'Leeward'); }, 50); }, next: 'Press "Send invitation".' },
   'adm/roles': { title: 'Roles and permissions', steps: ['Tick what each role may do. Ready roles can be renamed and changed.'], target: '#nextbtn' },
   'adm/categories': { title: 'Categories', steps: ['Click a category to see its extra questions.', 'Add your own categories at any time.'], fill: () => { $('#nextbtn').click(); setTimeout(() => setv('catname', 'Operations › Minibar sensor'), 50); }, next: 'Press Add.' },
   'adm/targets': { title: 'Priorities and time targets', steps: ['The grid turns two plain answers into a priority.', 'Set how fast IT must reply and fix for each priority.'], target: '#nextbtn' },
@@ -898,16 +935,16 @@ A.gconfirm = k => {
   const g = S.guest, v = k === 'visitor', c = cat(g.cat);
   const tk = newTicket({ subject: c.n === 'TV' ? 'TV shows "No signal"' : `${c.n} problem`, desc: g.desc || `${c.n} is not working.`, cat: g.cat, loc: v ? 'Restaurant · Table 12' : 'Room 214', room: v ? '' : '214', pri: c.k === 'tv' || c.k === 'key' ? 'High' : 'Medium', req: g.name, reqType: v ? 'Visitor' : 'Room guest', ch: 'QR', device: v ? null : null });
   if (g.photo) tk.msgs[0].photo = true;
-  tk.hist = [[hhmm(now()), `Created by ${g.name} with the QR code`], [hhmm(now()), `Priority ${tk.pri}`], [hhmm(now()), 'Assigned to Carlos Mora by rule']];
+  tk.hist = [[hhmm(now()), `Created by ${g.name} with the QR code`], [hhmm(now()), `Priority ${tk.pri}`], [hhmm(now()), 'Assigned to Andre Missick by rule']];
   if (!S.contacts.find(x => x.name === g.name)) S.contacts.push({ name: g.name, type: v ? 'Visitor' : 'Room guest', room: v ? '' : '214', phone: g.phone });
   g.ticket = tk.no; g.codeSent = false; g.rated = false; g.stars = 0; save();
   location.hash = `#/${k}/sent`;
-  setTimeout(() => { const t = find(tk.no); if (t && t.msgs.filter(m => m.who === 'Carlos Mora').length === 0) { t.msgs.push({ who: 'Carlos Mora', role: 'IT', text: `Hello ${g.name.split(' ')[0]}, I have your request and will be with you shortly.`, type: 'public', at: now() }); t.status = 'In progress'; save(); if (location.hash.includes('/track')) render(); } }, 6000);
+  setTimeout(() => { const t = find(tk.no); if (t && t.msgs.filter(m => m.who === 'Andre Missick').length === 0) { t.msgs.push({ who: 'Andre Missick', role: 'IT', text: `Hello ${g.name.split(' ')[0]}, I have your request and will be with you shortly.`, type: 'public', at: now() }); t.status = 'In progress'; save(); if (location.hash.includes('/track')) render(); } }, 6000);
 };
 A.gtrack = k => { location.hash = `#/${k}/track`; };
 A.greply = () => { const t = find(S.guest.ticket); const v = val('greply').trim(); if (!v) return; t.msgs.push({ who: t.req, role: t.reqType, text: v, type: 'public', at: now() }); save(); render(); };
 A.gyes = () => { const t = find(S.guest.ticket); t.status = 'Closed'; t.msgs.push({ who: 'VDesk', text: `${t.req} confirmed it works. Ticket closed.`, type: 'sys', at: now() }); logAct(t.req, 'Confirmed the fix', t.no); save(); render(); };
-A.gno = () => { const t = find(S.guest.ticket); t.status = 'Reopened'; t.msgs.push({ who: t.req, role: t.reqType, text: 'Still a problem.', type: 'public', at: now() }); t.msgs.push({ who: 'VDesk', text: 'Reopened and sent back to Carlos Mora', type: 'sys', at: now() }); save(); render(); toast('Sent back to the technician'); };
+A.gno = () => { const t = find(S.guest.ticket); t.status = 'Reopened'; t.msgs.push({ who: t.req, role: t.reqType, text: 'Still a problem.', type: 'public', at: now() }); t.msgs.push({ who: 'VDesk', text: 'Reopened and sent back to Andre Missick', type: 'sys', at: now() }); save(); render(); toast('Sent back to the technician'); };
 A.gstar = k => { S.guest.stars = +k; const c = val('gcomment'); save(); render(); setv('gcomment', c); };
 A.grate = () => { if (!S.guest.stars) return toast('Tap the stars to rate'); const t = find(S.guest.ticket); t.rating = S.guest.stars; S.guest.rated = true; logAct(t.req, `Rated ${S.guest.stars} stars`, t.no); save(); render(); toast('Thank you for your rating'); };
 A.switchtech = () => { closeHelp(); setRole('tech'); const t = S.guest.ticket; location.hash = t ? `#/tech/ticket/${t}` : '#/tech/queue'; };
@@ -927,8 +964,8 @@ function readReport(by, req, reqType) {
   const desc = val('rdesc').trim(); if (!desc) { errAt('rdesc', 'Describe the problem'); return null; }
   return { cat: c, loc: val('rloc'), subject: val('rsub') || desc.slice(0, 60), desc, pri: calcPri(), req, reqType, by };
 }
-A.staffsend = () => { const o = readReport(null, 'Luis Pérez', 'Staff'); if (!o) return; const t = newTicket(Object.assign(o, { ch: 'App' })); toast(`Ticket <b>${t.no}</b> sent to IT`); location.hash = '#/staff/tickets'; };
-A.techsend = () => { const o = readReport('Carlos Mora', 'Carlos Mora', 'Staff'); if (!o) return; const t = newTicket(Object.assign(o, { ch: 'Phone' })); t.fresh = false; toast(`Ticket <b>${t.no}</b> created`); location.hash = '#/tech/ticket/' + t.no; };
+A.staffsend = () => { const o = readReport(null, 'Marcus Gardiner', 'Staff'); if (!o) return; const t = newTicket(Object.assign(o, { ch: 'App' })); toast(`Ticket <b>${t.no}</b> sent to IT`); location.hash = '#/staff/tickets'; };
+A.techsend = () => { const o = readReport('Andre Missick', 'Andre Missick', 'Staff'); if (!o) return; const t = newTicket(Object.assign(o, { ch: 'Phone' })); t.fresh = false; toast(`Ticket <b>${t.no}</b> created`); location.hash = '#/tech/ticket/' + t.no; };
 A.attach = () => { $('#rattach').textContent = 'photo_1532.jpg attached'; };
 A.fdpick = k => { S.fdContact = S.contacts.find(c => c.name === k); render(); };
 A.fdclear = () => { S.fdContact = null; render(); };
@@ -936,22 +973,22 @@ A.fdaddnew = () => $('#fdnew').classList.remove('hidden');
 A.fdsavenew = () => { if (!val('fdname').trim()) return errAt('fdname', 'Enter a name'); const c = { name: val('fdname'), phone: val('fdphone'), type: val('fdtype'), room: '' }; S.contacts.push(c); S.fdContact = c; save(); render(); };
 A.fdcreate = () => {
   if (!S.fdContact) return toast('First choose who has the problem');
-  const c = S.fdContact; const o = readReport('María Rojas', c.name, c.type); if (!o) return;
+  const c = S.fdContact; const o = readReport('Keisha Forbes', c.name, c.type); if (!o) return;
   const t = newTicket(Object.assign(o, { ch: 'Front desk', room: c.room }));
-  t.hist = [[hhmm(now()), `Logged by María Rojas on behalf of ${c.name}`], [hhmm(now()), `Priority ${t.pri}`], [hhmm(now()), 'Assigned to Carlos Mora']];
+  t.hist = [[hhmm(now()), `Logged by Keisha Forbes on behalf of ${c.name}`], [hhmm(now()), `Priority ${t.pri}`], [hhmm(now()), 'Assigned to Andre Missick']];
   S.fdContact = null; save();
   toast(`Ticket <b>${t.no}</b> created for ${esc(c.name)}. A tracking link was sent by ${val('fdch') || 'SMS'}.`);
   location.hash = '#/fd/logged';
 };
 
 /* technician */
-A.take = (k, el, e) => { e.stopPropagation(); const t = find(k); t.who = 'Carlos Mora'; t.status = 'Assigned'; t.msgs.push({ who: 'VDesk', text: 'Taken by Carlos Mora', type: 'sys', at: now() }); save(); toast(`${k} is now yours`); render(); };
+A.take = (k, el, e) => { e.stopPropagation(); const t = find(k); t.who = 'Andre Missick'; t.status = 'Assigned'; t.msgs.push({ who: 'VDesk', text: 'Taken by Andre Missick', type: 'sys', at: now() }); save(); toast(`${k} is now yours`); render(); };
 A.opennewest = () => { closeHelp(); const t = S.tickets.find(x => x.fresh) || S.tickets[0]; location.hash = '#/tech/ticket/' + t.no; };
 A.ttab = k => { tTab = k; render(); };
 A.usefix = k => { tTab = 'reply'; const txt = val('tmsg'); render(); setv('tmsg', (txt ? txt + '\n' : '') + 'Known fix from a similar case: ' + k); $('#tmsg').focus(); };
 A.tsend = k => {
   const t = find(k), v = val('tmsg').trim(); if (!v) return errAt('tmsg', 'Write something first');
-  t.msgs.push({ who: 'Carlos Mora', role: 'IT', text: v, type: tTab === 'reply' ? 'public' : 'note', at: now() });
+  t.msgs.push({ who: 'Andre Missick', role: 'IT', text: v, type: tTab === 'reply' ? 'public' : 'note', at: now() });
   const st = val('tstatus'); t.status = st; t.paused = st === 'Waiting on requester';
   (t.hist = t.hist || []).push([hhmm(now()), tTab === 'reply' ? 'Reply sent' : 'Internal note added']);
   save(); render(); toast(tTab === 'reply' ? `Reply sent to ${esc(t.req)}` : 'Note saved (IT only)');
@@ -971,11 +1008,11 @@ document.addEventListener('input', e => {
   if (/^c[0-5]$/.test(e.target.id) && e.target.value) { const n = document.getElementById('c' + (+e.target.id[1] + 1)); if (n) n.focus(); }
 });
 A.chpri = k => modal('Change priority', `${fld('New priority', sel('npri', ['Critical', 'High', 'Medium', 'Low'], find(k).pri))}${fld('Reason (required)', '<textarea class="inp" id="nprireason" placeholder="e.g. VIP guest checking out early"></textarea>')}`, `<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="dochpri" data-k="${k}">Change</button>`);
-A.dochpri = k => { if (!val('nprireason').trim()) return errAt('nprireason', 'A reason is required'); const t = find(k); (t.hist = t.hist || []).push([hhmm(now()), `Priority ${t.pri} → ${val('npri')} (${val('nprireason')})`]); logAct('Carlos Mora', `Priority ${t.pri} → ${val('npri')}`, k); t.pri = val('npri'); save(); closeModal(); render(); toast('Priority changed'); };
-A.colleague = k => modal('Ask a colleague', `${fld('Colleague', sel('colwho', ['Ana Vargas · HQ IT (fixed this before)', 'José Solís · Liberia IT', 'Daniel Soto · HQ IT']))}${fld('Message', '<textarea class="inp" id="colmsg">Have you seen this one before? Any tips?</textarea>')}<p class="small muted">They join only this ticket and can write in it.</p>`, `<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="docol" data-k="${k}">Invite</button>`);
-A.docol = k => { const t = find(k), who = val('colwho').split(' · ')[0]; t.msgs.push({ who: 'VDesk', text: `${who} was invited to help`, type: 'sys', at: now() }); t.msgs.push({ who: 'Carlos Mora', role: 'IT', text: val('colmsg'), type: 'note', at: now() }); save(); closeModal(); render(); toast(`${who} was invited`); setTimeout(() => { t.msgs.push({ who, role: 'HQ IT', text: 'Yes: on the UN43 TVs it is the firmware. Update from USB, takes 5 minutes.', type: 'note', at: now() }); save(); if (location.hash.includes(k)) render(); }, 5000); };
+A.dochpri = k => { if (!val('nprireason').trim()) return errAt('nprireason', 'A reason is required'); const t = find(k); (t.hist = t.hist || []).push([hhmm(now()), `Priority ${t.pri} → ${val('npri')} (${val('nprireason')})`]); logAct('Andre Missick', `Priority ${t.pri} → ${val('npri')}`, k); t.pri = val('npri'); save(); closeModal(); render(); toast('Priority changed'); };
+A.colleague = k => modal('Ask a colleague', `${fld('Colleague', sel('colwho', ['Natalie Handfield · HQ IT (fixed this before)', 'Shawn Ewing · Leeward IT', 'Ryan Clarke · HQ IT']))}${fld('Message', '<textarea class="inp" id="colmsg">Have you seen this one before? Any tips?</textarea>')}<p class="small muted">They join only this ticket and can write in it.</p>`, `<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="docol" data-k="${k}">Invite</button>`);
+A.docol = k => { const t = find(k), who = val('colwho').split(' · ')[0]; t.msgs.push({ who: 'VDesk', text: `${who} was invited to help`, type: 'sys', at: now() }); t.msgs.push({ who: 'Andre Missick', role: 'IT', text: val('colmsg'), type: 'note', at: now() }); save(); closeModal(); render(); toast(`${who} was invited`); setTimeout(() => { t.msgs.push({ who, role: 'HQ IT', text: 'Yes: on the UN43 TVs it is the firmware. Update from USB, takes 5 minutes.', type: 'note', at: now() }); save(); if (location.hash.includes(k)) render(); }, 5000); };
 A.escalate = k => modal('Escalate to HQ', `${fld('Send to', sel('escto', ['HQ Level 2', 'Vendor: Samsung service']))}${fld('Reason (required)', '<textarea class="inp" id="escwhy"></textarea>')}<p class="small muted">The conversation, notes and device history go with the ticket.</p>`, `<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doesc" data-k="${k}">Escalate</button>`);
-A.doesc = k => { if (!val('escwhy').trim()) return errAt('escwhy', 'Please give a reason'); const t = find(k); t.status = 'Escalated to HQ'; t.who = null; t.team = val('escto'); t.msgs.push({ who: 'VDesk', text: `Escalated to ${val('escto')}: ${val('escwhy')}`, type: 'sys', at: now() }); logAct('Carlos Mora', 'Escalated to ' + val('escto'), k); save(); closeModal(); toast(`${k} sent to ${val('escto')}`); location.hash = '#/tech/queue'; };
+A.doesc = k => { if (!val('escwhy').trim()) return errAt('escwhy', 'Please give a reason'); const t = find(k); t.status = 'Escalated to HQ'; t.who = null; t.team = val('escto'); t.msgs.push({ who: 'VDesk', text: `Escalated to ${val('escto')}: ${val('escwhy')}`, type: 'sys', at: now() }); logAct('Andre Missick', 'Escalated to ' + val('escto'), k); save(); closeModal(); toast(`${k} sent to ${val('escto')}`); location.hash = '#/tech/queue'; };
 A.resolve = (k, el, e, pre) => {
   const t = find(k), c = cat(t.cat);
   const devs = S.devices.filter(d => c.device && (d.loc === t.loc || d.type.toLowerCase().includes(c.n.toLowerCase().split(' ')[0])));
@@ -995,10 +1032,10 @@ A.doresolve = k => {
   if (dev === 'new') { dev = 'GH-NEW-' + String(S.devices.length + 1).padStart(2, '0'); S.devices.push({ tag: dev, type: val('ndtype'), loc: t.loc, model: val('ndmodel') || 'Unknown model', status: 'In use', hist: ['Registered while resolving ' + k] }); }
   if (dev) { t.device = dev; const d = S.devices.find(x => x.tag === dev); if (d) d.hist.push(`${note.slice(0, 50)} (${k})`); }
   t.status = 'Resolved'; t.note = note; t.resolvedAt = now(); t.paused = false;
-  t.msgs.push({ who: 'Carlos Mora', role: 'IT', text: note, type: 'public', at: now() });
+  t.msgs.push({ who: 'Andre Missick', role: 'IT', text: note, type: 'public', at: now() });
   t.msgs.push({ who: 'VDesk', text: `Resolved (${val('restype')}, ${val('restime')}). ${t.req} was asked to confirm.`, type: 'sys', at: now() });
   (t.hist = t.hist || []).push([hhmm(now()), 'Resolved' + (dev ? ', device ' + dev : '')]);
-  logAct('Carlos Mora', 'Resolved ticket' + (dev ? ', device ' + dev + ' recorded' : ''), k);
+  logAct('Andre Missick', 'Resolved ticket' + (dev ? ', device ' + dev + ' recorded' : ''), k);
   save(); closeModal(); render();
   toast(`Resolved. ${esc(t.req)} has been asked to confirm.` + (t.ch === 'QR' ? ' <a style="color:#ffd77a" data-a="backtoguest">Switch to the guest ›</a>' : ''));
 };
@@ -1017,15 +1054,15 @@ A.sched = () => modal('Schedule this report', `${fld('Report', sel('srep', ['Tim
 A.dosched = () => { S.schedules.push([val('srep'), val('sfreq'), val('sfmt'), val('sto')]); save(); closeModal(); render(); toast('Schedule saved'); };
 
 /* admin */
-A.admsave = k => { S.setup[k] = true; logAct('Daniel Soto', 'Saved ' + k, 'Settings'); save(); toast('Saved'); render(); };
-A.addbranch = () => modal('Add branch', `<div class="grid g2" style="gap:.7rem">${fld('Code', inp('bcode', '', 'JAC'))}${fld('Country', sel('bcountry', ['Costa Rica', 'Panamá', 'Nicaragua', 'Guatemala']))}</div>${fld('Name', inp('bname', '', 'Demo Hotel Jacó'))}${fld('Time zone', sel('btz', ['America/Costa_Rica', 'America/Panama', 'America/Managua']))}`, '<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doaddbranch" id="mok">Add</button>');
-A.doaddbranch = () => { if (!val('bname').trim()) return errAt('bname', 'Enter a name'); S.branches.push([val('bcode').toUpperCase() || 'NEW', val('bname'), val('bcountry'), val('btz'), '']); S.setup.branches = true; logAct('Daniel Soto', 'Added branch ' + val('bname'), 'Branches'); save(); closeModal(); render(); toast('Branch added'); };
+A.admsave = k => { S.setup[k] = true; logAct('Ryan Clarke', 'Saved ' + k, 'Settings'); save(); toast('Saved'); render(); };
+A.addbranch = () => modal('Add branch', `<div class="grid g2" style="gap:.7rem">${fld('Code', inp('bcode', '', 'JAC'))}${fld('Country', sel('bcountry', ['Turks and Caicos', 'North Caicos', 'Nicaragua', 'Guatemala']))}</div>${fld('Name', inp('bname', '', 'Demo Hotel Jacó'))}${fld('Time zone', sel('btz', ['America/Grand_Turk', 'America/Grand_Turk', 'America/Managua']))}`, '<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doaddbranch" id="mok">Add</button>');
+A.doaddbranch = () => { if (!val('bname').trim()) return errAt('bname', 'Enter a name'); S.branches.push([val('bcode').toUpperCase() || 'NEW', val('bname'), val('bcountry'), val('btz'), '']); S.setup.branches = true; logAct('Ryan Clarke', 'Added branch ' + val('bname'), 'Branches'); save(); closeModal(); render(); toast('Branch added'); };
 A.tree = k => { treeOpen[k] = !treeOpen[k]; render(); };
-A.addloc = () => modal('Add location', `${fld('Inside', sel('lparent', ['Demo Hotel San José (top level)', 'Tower B', 'Tower B › Floor 2']))}${fld('Name', inp('lname', '', 'Spa'))}${fld('Type', sel('ltype', ['Outlet', 'Building', 'Floor', 'Guest room', 'Public area']))}`, '<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doaddloc">Add</button>');
-A.doaddloc = () => { if (!val('lname').trim()) return errAt('lname', 'Enter a name'); (S.extraLocs = S.extraLocs || []).push(val('lname')); S.setup.locations = true; logAct('Daniel Soto', 'Added location ' + val('lname'), 'Locations'); save(); closeModal(); render(); toast('Location added with its own QR code'); };
+A.addloc = () => modal('Add location', `${fld('Inside', sel('lparent', ['Demo Resort Grace Bay (top level)', 'Tower B', 'Tower B › Floor 2']))}${fld('Name', inp('lname', '', 'Spa'))}${fld('Type', sel('ltype', ['Outlet', 'Building', 'Floor', 'Guest room', 'Public area']))}`, '<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doaddloc">Add</button>');
+A.doaddloc = () => { if (!val('lname').trim()) return errAt('lname', 'Enter a name'); (S.extraLocs = S.extraLocs || []).push(val('lname')); S.setup.locations = true; logAct('Ryan Clarke', 'Added location ' + val('lname'), 'Locations'); save(); closeModal(); render(); toast('Location added with its own QR code'); };
 A.qrprint = () => modal('Print QR codes', `${fld('Places', sel('qrp', ['Tower B › Floor 2 (25 rooms)', 'Restaurant tables (24)', 'Bar, Pool, Lobby (3)']))}${fld('Sticker size', sel('qrs', ['5 × 5 cm, 12 per page', '8 × 8 cm, 6 per page']))}${fld('Text under the code', inp('qrt', 'IT problem? Scan for help · ¿Problema? Escanee'))}<div class="stickers">${['Room 213', 'Room 214', 'Room 215', 'Room 216'].map(t => `<div>${QR.replace('class="qr"', 'style="width:60px;height:60px"')}<br><b>${t}</b></div>`).join('')}</div>`, '<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="printed">Create PDF</button>', true);
-A.invite = () => modal('Invite user', `${fld('Name', inp('uname'))}${fld('Work email', inp('uemail'))}<div class="grid g2" style="gap:.7rem">${fld('Role', sel('urole', ['IT technician', 'Branch IT lead', 'Front desk', 'Staff', 'Manager', 'Administrator']))}${fld('Branch', sel('ubranch', ['San José', 'Liberia', 'Tamarindo', 'Panamá', 'All branches']))}</div>`, '<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doinvite">Send invitation</button>');
-A.doinvite = () => { if (!val('uemail').includes('@')) return errAt('uemail', 'Enter a valid email'); S.users.push([val('uname') || val('uemail'), val('uemail'), val('ubranch'), val('urole'), 'Invited']); logAct('Daniel Soto', 'Invited ' + val('uemail'), 'Users'); save(); closeModal(); render(); toast('Invitation sent'); };
+A.invite = () => modal('Invite user', `${fld('Name', inp('uname'))}${fld('Work email', inp('uemail'))}<div class="grid g2" style="gap:.7rem">${fld('Role', sel('urole', ['IT technician', 'Branch IT lead', 'Front desk', 'Staff', 'Manager', 'Administrator']))}${fld('Branch', sel('ubranch', ['Grace Bay', 'Leeward', 'Grand Turk', 'North Caicos', 'All branches']))}</div>`, '<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doinvite">Send invitation</button>');
+A.doinvite = () => { if (!val('uemail').includes('@')) return errAt('uemail', 'Enter a valid email'); S.users.push([val('uname') || val('uemail'), val('uemail'), val('ubranch'), val('urole'), 'Invited']); logAct('Ryan Clarke', 'Invited ' + val('uemail'), 'Users'); save(); closeModal(); render(); toast('Invitation sent'); };
 A.catsel = k => { catSel = k; render(); };
 A.addcat = () => modal('Add category', `${fld('Name (use › for levels)', inp('catname', '', 'Operations › Minibar sensor'))}<div class="grid g2" style="gap:.7rem">${fld('Guests see it', sel('catg', ['Yes', 'No']))}${fld('Lowest priority', sel('catmin', ['–', 'High', 'Medium']))}</div>`, '<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doaddcat">Add</button>');
 A.doaddcat = () => { if (!val('catname').trim()) return errAt('catname', 'Enter a name'); (S.extraCats = S.extraCats || []).push(val('catname')); save(); closeModal(); render(); toast('Category added'); };
@@ -1035,7 +1072,7 @@ A.conn = k => {
   if (S.conns[k]) return modal(c[1], `<p><span class="chip green">Connected</span></p><p class="small muted">Keys are stored encrypted and shown masked: AC••••3f9a.</p>`, `<button class="btn ghost" data-a="disconn" data-k="${k}">Disconnect</button><button class="btn" data-a="mclose">Close</button>`);
   modal('Connect ' + c[1], `${fld('Account ID', inp('ksid'))}${fld('Secret key', inp('ktok', '', '', 'password'))}${fld(k === 'sms' || k === 'wa' ? 'Send from number' : 'Sender', inp('kfrom'))}<p class="small muted">Use your own account; messages are billed to you by the provider.</p>`, `<button class="btn ghost" data-a="mclose">Cancel</button><button class="btn" data-a="doconn" data-k="${k}">Test and connect</button>`);
 };
-A.doconn = k => { if (!val('ksid').trim()) return errAt('ksid', 'Enter the account ID'); S.conns[k] = true; S.setup.connections = true; logAct('Daniel Soto', 'Connected ' + k.toUpperCase(), 'Connections'); save(); closeModal(); render(); toast('Test message sent. Connected.'); };
+A.doconn = k => { if (!val('ksid').trim()) return errAt('ksid', 'Enter the account ID'); S.conns[k] = true; S.setup.connections = true; logAct('Ryan Clarke', 'Connected ' + k.toUpperCase(), 'Connections'); save(); closeModal(); render(); toast('Test message sent. Connected.'); };
 A.disconn = k => { S.conns[k] = false; save(); closeModal(); render(); toast('Disconnected'); };
 
 /* requester actions in staff app */
