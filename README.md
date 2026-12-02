@@ -12,7 +12,7 @@ You don't need a build step or a server. Add a folder, push, and share the link.
 | Mockup | Link | What it is |
 | --- | --- | --- |
 | `template` | https://ruzoowzy.github.io/ViRaMockup/template | Starter to copy. Shows the folder layout, assets and a second page. |
-| `VDesk` | https://ruzoowzy.github.io/ViRaMockup/VDesk | VDesk IT help desk: screens and components. |
+| `VDesk` | https://ruzoowzy.github.io/ViRaMockup/VDesk | VDesk IT help desk: interactive demo. |
 
 ## Mockup URLs
 
@@ -34,7 +34,7 @@ After loading, the address bar always shows the path form.
 | https://ruzoowzy.github.io/ViRaMockup/template/details | `mockups/template/details.html` |
 | https://ruzoowzy.github.io/ViRaMockup/?m=template/details | same |
 
-**Hash routes are kept.** A mockup that navigates with `#...` (VDesk uses `#/C/c-ticket`) can be linked straight to a screen: https://ruzoowzy.github.io/ViRaMockup/VDesk#/C/c-ticket
+**Hash routes are kept.** A mockup that navigates with `#...` (VDesk uses `#/tech/queue`) can be linked straight to a screen: https://ruzoowzy.github.io/ViRaMockup/VDesk#/tech/queue
 
 **Upper and lower case.** GitHub Pages is case-sensitive, but the loader falls back to the folder's real casing if it's listed in `mockups/index.json`. So `/vdesk` also opens `VDesk`.
 
